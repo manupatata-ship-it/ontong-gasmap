@@ -501,6 +501,8 @@ select.wide{padding:0 12px;border:0}
 {"addr":"대전 서구 계백로1271 (정림동,,5)","gu":"서구","names":["지에스칼텍스(주)정림주유소"],"lat":36.302313,"lng":127.339726}
 ]}
 </script>
+<!-- 캐시백 안 되는 주유소(연매출 30억 초과 가맹점) id 목록: 처음 열 때 바로 숨기려고 넣어 둔 것. 매일 새 목록(cashback-excluded.json)을 받으면 그걸 쓴다. -->
+<script id="cashback-data" type="application/json">{"updatedAt":"2026-12-14 14:28","ids":["s101i1qd","s110hnor","s113kbai","s11vetz5","s1298igx","s12hzmmx","s130i8n4","s134lyse","s134p2f3","s13huiu7","s13jflmy","s147c34r","s14qygbt","s15nn8qa","s15nt9qo","s1636irb","s163ax9l","s1642v0e","s164zman","s166l4km","s16p67xj","s17ug7ec","s17wkizj","s182m045","s191ycuv","s19c141t","s19doga1","s1a2elks","s1a3mi26","s1a7azki","s1ackftn","s1bt7vb4","s1cg0dbq","s1cyrup4","s1d8ly3x","s1d8nlkr","s1d9z6en","s1dcjocu","s1dqzpgu","s1e1jm09","s1efeoia","s1eg9xip","s1eqnowg","s1f273aq","s1ftkz6f","s1g87d3u","s1gdlel6","s1gqm3pe","s1gty1y2","s1gtz6q9","s1h2vzew","s1hg2ob5","s1iejfvj","s1io1ema","s1j11314","s1l3d0wf","s1lrr7mo","s1lst8x","s1mavl89","s1otmjwj","s1pjj4wy","s1qviuiz","s1r9hdpw","s1rr7a2f","s1sjiuhh","s1swf4bi","s1tn8fw1","s1v2d3ph","s1v2n56l","s1vvuk9w","s1w4by85","s1x14uom","s1xfxyr8","s1xowthz","s1ymwz4r","s1yphmgv","s2xcwzn","s35zi5w","s3ah78p","s49doa3","s4ja4h3","s4vytiz","s4wm41h","s4yji23","s58xxcq","s5oz1m","s6633a7","s6wf6rb","s7mkrng","s7qbsba","s93a0nh","sap6qbt","saw7mxz","sbnwvwf","sbq2use","scs5o2o","sd9s2k","sdaua9o","sdpeg7i","sgcv1vt","sgjgwgg","she1d6e","siux34c","sjoqa7h","sk0ui59","sk3276y","skhsp2a","sks4lsi","sku41jm","sl10w6z","slrdykh","sn6ojr3","sn7c6xo","snlyvyu","sogjt8a","spgj1dd","sq9twng","sqjlctw","sqoy9bd","srw912b","srzm07q","ss8pqk0","st76njf","stu3mnz","su0tben","sucgpdv","sv6ljla","swby98n","swc6z18","swwe7o2","sx3olkd","sxj8yog","sy0rpx9","syrwk1e","syt4us9","sz58v4u","sz5vlky","szcq5e","szlix1m","szvrjw6"]}</script>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
 <script>
@@ -509,7 +511,7 @@ select.wide{padding:0 12px;border:0}
    1. 설정: 지도 타일과 주소→좌표 변환은 여기 한 곳에서만 바꾼다
    ========================================================= */
 // 버전: 큰 변화.기능 추가.수정 (0.x는 앱 등록 전 시험판). 바꿀 때마다 올리고 CHANGELOG.md에 적는다.
-const APP_VERSION = '0.11.0';
+const APP_VERSION = '0.12.0';
 const CONFIG = {
   center: [36.3504, 127.3845], zoom: 12,
   bounds: { south: 36.18, west: 127.24, north: 36.50, east: 127.56 },
@@ -610,16 +612,23 @@ function buildStations(raw) {
   }));
 }
 const BUILTIN = JSON.parse(document.getElementById('station-data').textContent);
-let DATA_INFO, STATIONS;
+let DATA_INFO, STATIONS, ALL_STATIONS;
+/* 캐시백 안 되는 주유소(연매출 30억 초과 가맹점)는 지도·목록·최저가 핀에서 숨긴다.
+   목록은 GitHub이 매일 대전사랑카드 공식 가맹점 검색 페이지에서 받아 cashback-excluded.json에 저장한다.
+   숨기기만 하고 이 폰에 저장된 위치·즐겨찾기는 지우지 않는다. */
+let HIDDEN = new Set(), HIDDEN_AT = '';
+try { const b = JSON.parse(document.getElementById('cashback-data').textContent); HIDDEN = new Set(b.ids || []); HIDDEN_AT = b.updatedAt || ''; } catch (e) { /* 없으면 숨김 없이 */ }
+function applyHidden() { STATIONS = ALL_STATIONS.filter(s => !HIDDEN.has(s.id)); }
 function loadDataset() {
   const ds = store.dataset || BUILTIN;
   DATA_INFO = { source: ds.source, baseDate: ds.baseDate, category: ds.category, fromUser: !!store.dataset };
-  STATIONS = buildStations(ds.stations);
+  ALL_STATIONS = buildStations(ds.stations);
+  applyHidden();
   // 데이터에 미리 넣어 둔 좌표를 쓴다. 이 폰에서 직접 고친 위치(manual)는 그대로 둔다.
   // 아직 없거나 못 찾은(fail) 곳은 채우고, 예전 데이터 좌표(data)는 새 데이터로 바꾼다.
   // 오피넷 위치(loc:'opinet')가 있으면 브라우저가 주소로 찾은 위치(auto)보다 그걸 쓴다.
   let added = false;
-  for (const s of STATIONS) {
+  for (const s of ALL_STATIONS) {
     const c = store.coords[s.id];
     const differs = c && (c.lat !== s.lat || c.lng !== s.lng);
     const replace = !c || c.src === 'fail' || (differs && (c.src === 'data' || (c.src === 'auto' && s.loc === 'opinet')));
@@ -709,6 +718,19 @@ async function loadPrices() {
   if (!best) return;
   PRICES = best.prices; PRICES_AT = best.updatedAt || '';
   renderChips(); renderList(); drawCheap(); if (state.sel) openCard(state.sel, false);
+}
+async function loadCashback() {
+  const bust = Math.floor(Date.now() / 600000);
+  const urls = [`cashback-excluded.json?t=${bust}`, `https://raw.githubusercontent.com/manupatata-ship-it/ontong-gasmap/main/cashback-excluded.json?t=${bust}`];
+  let best = null;
+  for (const u of urls) {
+    try { const r = await fetch(u, { cache: 'no-store' }); if (!r.ok) continue; const j = await r.json(); if (j && Array.isArray(j.ids) && (!best || j.updatedAt > best.updatedAt)) best = j; } catch (e) { /* 못 받으면 넣어 둔 목록 그대로 */ }
+  }
+  if (!best || best.updatedAt < HIDDEN_AT) return;
+  HIDDEN = new Set(best.ids); HIDDEN_AT = best.updatedAt || '';
+  applyHidden();
+  if (state.sel && HIDDEN.has(state.sel)) closeCard();
+  render(); drawCheap();
 }
 function stDist(s) { const c = coordOf(s); return state.me && c ? distKm(state.me, c) : null; }
 const isFav = id => store.favs.includes(id);
@@ -1177,7 +1199,12 @@ const PAGES = {
     <div class="box">
       <h4>온통대전 가맹점(주유소) 목록</h4>
       <p>출처: 공공데이터포털, <a href="https://www.data.go.kr/data/15178402/fileData.do" target="_blank" rel="noopener">대전광역시_온통대전 가맹점 정보</a> (제공: 대전광역시)</p>
-      <div class="note">기준일 ${esc(DATA_INFO.baseDate)}. 업종이 주유소인 곳만 골라 같은 주소를 하나로 합쳤어요(${STATIONS.length}곳). 이용허락범위: 제한 없음.</div>
+      <div class="note">기준일 ${esc(DATA_INFO.baseDate)}. 업종이 주유소인 곳만 골라 같은 주소를 하나로 합쳤어요(${ALL_STATIONS.length}곳). 이용허락범위: 제한 없음.</div>
+    </div>
+    <div class="box">
+      <h4>캐시백 안 되는 주유소</h4>
+      <p>출처: 대전사랑카드 <a href="https://cdn.nmcs.co.kr/zdata/merchant/20260331/daejeon_market_list.html" target="_blank" rel="noopener">가맹점 검색</a>(연매출 30억 초과 가맹점은 캐시백 제공 불가)</p>
+      <div class="note">이 목록에 있는 주유소 ${ALL_STATIONS.length - STATIONS.length}곳은 결제는 되지만 캐시백이 안 돼서 지도와 목록에서 뺐어요.${HIDDEN_AT ? ` ${esc(HIDDEN_AT)} 기준.` : ''} 매일 한 번 새로 받아 와요.</div>
     </div>
     <div class="box">
       <h4>기름 가격과 주유소 위치</h4>
@@ -1296,6 +1323,7 @@ renderChips(); updateGpsUi(); render();
 // 끄기 버튼은 없앴으므로 예전에 꺼 둔 기록(gpsOff)은 무시하고 항상 내 위치를 찾는다
 if (window.isSecureContext && 'geolocation' in navigator) startGps(true);
 loadPrices();
+loadCashback();
 if (hasLeaflet) runGeocode();
 }
 </script>

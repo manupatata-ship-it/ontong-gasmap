@@ -1,0 +1,1007 @@
+{
+ "updatedAt": "2026-12-14 14:28",
+ "source": "https://cdn.nmcs.co.kr/zdata/merchant/20260331/daejeon_market_list.html",
+ "listFolder": "20260331",
+ "officialStations": 148,
+ "count": 140,
+ "ids": [
+  "s101i1qd",
+  "s110hnor",
+  "s113kbai",
+  "s11vetz5",
+  "s1298igx",
+  "s12hzmmx",
+  "s130i8n4",
+  "s134lyse",
+  "s134p2f3",
+  "s13huiu7",
+  "s13jflmy",
+  "s147c34r",
+  "s14qygbt",
+  "s15nn8qa",
+  "s15nt9qo",
+  "s1636irb",
+  "s163ax9l",
+  "s1642v0e",
+  "s164zman",
+  "s166l4km",
+  "s16p67xj",
+  "s17ug7ec",
+  "s17wkizj",
+  "s182m045",
+  "s191ycuv",
+  "s19c141t",
+  "s19doga1",
+  "s1a2elks",
+  "s1a3mi26",
+  "s1a7azki",
+  "s1ackftn",
+  "s1bt7vb4",
+  "s1cg0dbq",
+  "s1cyrup4",
+  "s1d8ly3x",
+  "s1d8nlkr",
+  "s1d9z6en",
+  "s1dcjocu",
+  "s1dqzpgu",
+  "s1e1jm09",
+  "s1efeoia",
+  "s1eg9xip",
+  "s1eqnowg",
+  "s1f273aq",
+  "s1ftkz6f",
+  "s1g87d3u",
+  "s1gdlel6",
+  "s1gqm3pe",
+  "s1gty1y2",
+  "s1gtz6q9",
+  "s1h2vzew",
+  "s1hg2ob5",
+  "s1iejfvj",
+  "s1io1ema",
+  "s1j11314",
+  "s1l3d0wf",
+  "s1lrr7mo",
+  "s1lst8x",
+  "s1mavl89",
+  "s1otmjwj",
+  "s1pjj4wy",
+  "s1qviuiz",
+  "s1r9hdpw",
+  "s1rr7a2f",
+  "s1sjiuhh",
+  "s1swf4bi",
+  "s1tn8fw1",
+  "s1v2d3ph",
+  "s1v2n56l",
+  "s1vvuk9w",
+  "s1w4by85",
+  "s1x14uom",
+  "s1xfxyr8",
+  "s1xowthz",
+  "s1ymwz4r",
+  "s1yphmgv",
+  "s2xcwzn",
+  "s35zi5w",
+  "s3ah78p",
+  "s49doa3",
+  "s4ja4h3",
+  "s4vytiz",
+  "s4wm41h",
+  "s4yji23",
+  "s58xxcq",
+  "s5oz1m",
+  "s6633a7",
+  "s6wf6rb",
+  "s7mkrng",
+  "s7qbsba",
+  "s93a0nh",
+  "sap6qbt",
+  "saw7mxz",
+  "sbnwvwf",
+  "sbq2use",
+  "scs5o2o",
+  "sd9s2k",
+  "sdaua9o",
+  "sdpeg7i",
+  "sgcv1vt",
+  "sgjgwgg",
+  "she1d6e",
+  "siux34c",
+  "sjoqa7h",
+  "sk0ui59",
+  "sk3276y",
+  "skhsp2a",
+  "sks4lsi",
+  "sku41jm",
+  "sl10w6z",
+  "slrdykh",
+  "sn6ojr3",
+  "sn7c6xo",
+  "snlyvyu",
+  "sogjt8a",
+  "spgj1dd",
+  "sq9twng",
+  "sqjlctw",
+  "sqoy9bd",
+  "srw912b",
+  "srzm07q",
+  "ss8pqk0",
+  "st76njf",
+  "stu3mnz",
+  "su0tben",
+  "sucgpdv",
+  "sv6ljla",
+  "swby98n",
+  "swc6z18",
+  "swwe7o2",
+  "sx3olkd",
+  "sxj8yog",
+  "sy0rpx9",
+  "syrwk1e",
+  "syt4us9",
+  "sz58v4u",
+  "sz5vlky",
+  "szcq5e",
+  "szlix1m",
+  "szvrjw6"
+ ],
+ "detail": {
+  "s58xxcq": {
+   "name": "재하주유소",
+   "official": [
+    "재하주유소"
+   ]
+  },
+  "s1h2vzew": {
+   "name": "소태산주유소",
+   "official": [
+    "소태산주유소"
+   ]
+  },
+  "st76njf": {
+   "name": "성찬셀프주유소",
+   "official": [
+    "성찬셀프주유소"
+   ]
+  },
+  "s1dqzpgu": {
+   "name": "대성주유소",
+   "official": [
+    "대성주유소"
+   ]
+  },
+  "s1iejfvj": {
+   "name": "원촌주유소",
+   "official": [
+    "원촌주유소"
+   ]
+  },
+  "s1lst8x": {
+   "name": "용은주유소",
+   "official": [
+    "용은주유소"
+   ]
+  },
+  "s7qbsba": {
+   "name": "으뜸회덕주유소",
+   "official": [
+    "으뜸회덕주유소"
+   ]
+  },
+  "s1ymwz4r": {
+   "name": "일등주유소",
+   "official": [
+    "일등주유소"
+   ]
+  },
+  "s1mavl89": {
+   "name": "(주)학하 목상셀프주유소",
+   "official": [
+    "(주)학하 목상셀프주유소"
+   ]
+  },
+  "sbnwvwf": {
+   "name": "(주)에너비즈둔산주유소",
+   "official": [
+    "(주)에너비즈둔산주유소"
+   ]
+  },
+  "s1642v0e": {
+   "name": "(주)상익유성주유소",
+   "official": [
+    "주식회사 상익유성주유소"
+   ]
+  },
+  "snlyvyu": {
+   "name": "대전북부새마을금고주유소",
+   "official": [
+    "대전북부새마을금고주유소"
+   ]
+  },
+  "srw912b": {
+   "name": "(주)에스에이치에너지세종주",
+   "official": [
+    "(주)에스에이치에너지세종주"
+   ]
+  },
+  "s49doa3": {
+   "name": "주식회사연정(농수산주유소)",
+   "official": [
+    "주식회사연정(농수산주유소)"
+   ]
+  },
+  "s5oz1m": {
+   "name": "구도일주유소 스마일",
+   "official": [
+    "구도일주유소 스마일"
+   ]
+  },
+  "s1ftkz6f": {
+   "name": "천지인주유소",
+   "official": [
+    "천지인주유소"
+   ]
+  },
+  "s1g87d3u": {
+   "name": "(주)하늘셀프주유소",
+   "official": [
+    "(주)하늘셀프주유소"
+   ]
+  },
+  "s1rr7a2f": {
+   "name": "서남부주유소",
+   "official": [
+    "서남부주유소"
+   ]
+  },
+  "szcq5e": {
+   "name": "(주)에너비즈 명품주유소",
+   "official": [
+    "(주)에너비즈 명품주유소"
+   ]
+  },
+  "sd9s2k": {
+   "name": "주식회사연정에스에스주유소",
+   "official": [
+    "주식회사연정에스에스주유소"
+   ]
+  },
+  "s101i1qd": {
+   "name": "(주)학하삼성셀프주유소",
+   "official": [
+    "(주)학하삼성셀프주유소"
+   ]
+  },
+  "s19c141t": {
+   "name": "주홍셀프",
+   "official": [
+    "주홍셀프"
+   ]
+  },
+  "s134p2f3": {
+   "name": "갈마주유소",
+   "official": [
+    "갈마주유소"
+   ]
+  },
+  "swby98n": {
+   "name": "(주)에너비즈삼성주유소",
+   "official": [
+    "(주)에너비즈삼성주유소"
+   ]
+  },
+  "s1gqm3pe": {
+   "name": "SK자운셀프주유소",
+   "official": [
+    "SK자운셀프주유소"
+   ]
+  },
+  "s110hnor": {
+   "name": "(주)퍼스트오일(현대)",
+   "official": [
+    "(주)퍼스트오일(현대)"
+   ]
+  },
+  "s4vytiz": {
+   "name": "(주)에스엘 성림주유소",
+   "official": [
+    "(주)에스엘 성림주유소"
+   ]
+  },
+  "sap6qbt": {
+   "name": "(주)학하 학하셀프주유소",
+   "official": [
+    "(주)학하 학하셀프주유소"
+   ]
+  },
+  "s1lrr7mo": {
+   "name": "신탄진농협 주유소",
+   "official": [
+    "신탄진농협 주유소"
+   ]
+  },
+  "slrdykh": {
+   "name": "(주)유성하나로주유소",
+   "official": [
+    "(주)유성하나로주유소"
+   ]
+  },
+  "s1f273aq": {
+   "name": "탄방주유소",
+   "official": [
+    "(주)탄방주유소"
+   ]
+  },
+  "sk0ui59": {
+   "name": "(주)혜천셀프주유소",
+   "official": [
+    "(주)혜천셀프주유소"
+   ]
+  },
+  "s1qviuiz": {
+   "name": "㈜인선 괴정 셀프주유소",
+   "official": [
+    "㈜인선 괴정 셀프주유소"
+   ]
+  },
+  "s35zi5w": {
+   "name": "필승주유소",
+   "official": [
+    "계림주유소"
+   ]
+  },
+  "s1l3d0wf": {
+   "name": "한밭대로주유소",
+   "official": [
+    "한밭대로주유소"
+   ]
+  },
+  "s1gtz6q9": {
+   "name": "한밭대로주유소",
+   "official": [
+    "한밭대로주유소"
+   ]
+  },
+  "s19doga1": {
+   "name": "화암동셀프주유소",
+   "official": [
+    "화암동셀프주유소"
+   ]
+  },
+  "s13huiu7": {
+   "name": "호원주유소",
+   "official": [
+    "호원주유소"
+   ]
+  },
+  "s147c34r": {
+   "name": "그린주유소(주)",
+   "official": [
+    "그린주유소(주)"
+   ]
+  },
+  "s1j11314": {
+   "name": "에스케이(SK)대동주유소",
+   "official": [
+    "에스케이(SK)대동주유소"
+   ]
+  },
+  "spgj1dd": {
+   "name": "(주)이선",
+   "official": [
+    "(주)이선",
+    "오월드주유소"
+   ]
+  },
+  "s17wkizj": {
+   "name": "대광주유소",
+   "official": [
+    "대광주유소"
+   ]
+  },
+  "s182m045": {
+   "name": "(주)선인에너지쌍용주유소",
+   "official": [
+    "(주)선인에너지쌍용주유소"
+   ]
+  },
+  "syt4us9": {
+   "name": "라자로주유소",
+   "official": [
+    "라자로주유소"
+   ]
+  },
+  "s1v2d3ph": {
+   "name": "(주)갑천에너지갑천주유소",
+   "official": [
+    "(주)갑천에너지갑천주유소"
+   ]
+  },
+  "s6wf6rb": {
+   "name": "구도일태전주유소",
+   "official": [
+    "구도일태전주유소"
+   ]
+  },
+  "s1xowthz": {
+   "name": "안영셀프주유소",
+   "official": [
+    "안영셀프주유소"
+   ]
+  },
+  "szlix1m": {
+   "name": "(주)선일장대주유소",
+   "official": [
+    "(주)선일장대주유소"
+   ]
+  },
+  "s1eqnowg": {
+   "name": "대전IC주유소 삼승유화(주) 직영1호점",
+   "official": [
+    "(주)메이저플러스"
+   ]
+  },
+  "siux34c": {
+   "name": "관저주유소",
+   "official": [
+    "관저주유소"
+   ]
+  },
+  "s1xfxyr8": {
+   "name": "공단주유소",
+   "official": [
+    "공단주유소"
+   ]
+  },
+  "she1d6e": {
+   "name": "동건셀프주유소",
+   "official": [
+    "동건셀프주유소"
+   ]
+  },
+  "s1efeoia": {
+   "name": "맘모스주유소",
+   "official": [
+    "맘모스주유소"
+   ]
+  },
+  "sks4lsi": {
+   "name": "소망주유소",
+   "official": [
+    "소망주유소"
+   ]
+  },
+  "swwe7o2": {
+   "name": "(주)제트에너지서대전주유소",
+   "official": [
+    "(주)제트에너지서대전주유소"
+   ]
+  },
+  "s130i8n4": {
+   "name": "행복가득주유소",
+   "official": [
+    "행복가득주유소"
+   ]
+  },
+  "s6633a7": {
+   "name": "현대오일뱅크(주)직영 대덕주유소",
+   "official": [
+    "대덕주유소",
+    "현대오일뱅크(주)직영 대덕주유소"
+   ]
+  },
+  "s13jflmy": {
+   "name": "유원주유소",
+   "official": [
+    "유원주유소"
+   ]
+  },
+  "s11vetz5": {
+   "name": "참좋은주유소",
+   "official": [
+    "참좋은주유소"
+   ]
+  },
+  "s15nt9qo": {
+   "name": "(주)대림주유소",
+   "official": [
+    "(주)대림주유소"
+   ]
+  },
+  "s1x14uom": {
+   "name": "황금주유소",
+   "official": [
+    "황금주유소"
+   ]
+  },
+  "s1sjiuhh": {
+   "name": "하나로주유소",
+   "official": [
+    "하나로주유소"
+   ]
+  },
+  "s1r9hdpw": {
+   "name": "(주)오룡상사",
+   "official": [
+    "주식회사제트에너지동서로점"
+   ]
+  },
+  "sxj8yog": {
+   "name": "태성주유소",
+   "official": [
+    "태성주유소"
+   ]
+  },
+  "s1w4by85": {
+   "name": "도마진실주유소",
+   "official": [
+    "도마진실주유소"
+   ]
+  },
+  "s93a0nh": {
+   "name": "산내제일주유소",
+   "official": [
+    "산내제일주유소"
+   ]
+  },
+  "stu3mnz": {
+   "name": "신탄진IC주유소",
+   "official": [
+    "신탄진IC주유소"
+   ]
+  },
+  "s134lyse": {
+   "name": "(주)석교주유소",
+   "official": [
+    "(주)석교주유소"
+   ]
+  },
+  "sjoqa7h": {
+   "name": "(주)황제주유소",
+   "official": [
+    "(주)황제주유소"
+   ]
+  },
+  "su0tben": {
+   "name": "동물원주유소",
+   "official": [
+    "동물원주유소"
+   ]
+  },
+  "s1bt7vb4": {
+   "name": "하이오일(주)신탄진알뜰주유소",
+   "official": [
+    "하이오일(주)신탄진알뜰주유소"
+   ]
+  },
+  "s1pjj4wy": {
+   "name": "(주)용운주유소",
+   "official": [
+    "(주)용운주유소"
+   ]
+  },
+  "s4yji23": {
+   "name": "용전셀프주유소",
+   "official": [
+    "케이앤엘에너지(주)용전셀프주유소"
+   ]
+  },
+  "s14qygbt": {
+   "name": "대양석유(주)덕성셀프주유소",
+   "official": [
+    "덕성셀프주유소"
+   ]
+  },
+  "s1eg9xip": {
+   "name": "안영ic주유소",
+   "official": [
+    "안영ic주유소"
+   ]
+  },
+  "sbq2use": {
+   "name": "(주)하나주유소",
+   "official": [
+    "(주)하나주유소"
+   ]
+  },
+  "sz5vlky": {
+   "name": "금강주유소",
+   "official": [
+    "금강주유소"
+   ]
+  },
+  "srzm07q": {
+   "name": "(주)서대전 IC self 주유소",
+   "official": [
+    "(주)서대전 IC self 주유소"
+   ]
+  },
+  "s1gty1y2": {
+   "name": "신탄진(상)휴게소 주유소 재향군인회",
+   "official": [
+    "신탄진(상)휴게소 주유소 재향군인회"
+   ]
+  },
+  "s1a7azki": {
+   "name": "지에스칼텍스(주)GS사이언스주유소",
+   "official": [
+    "지에스칼텍스(주)GS사이언스주유소"
+   ]
+  },
+  "sucgpdv": {
+   "name": "(주)회덕아이씨주유소충전소",
+   "official": [
+    "씨앤에스유통(주)회덕아이씨주유소"
+   ]
+  },
+  "skhsp2a": {
+   "name": "GS칼텍스(주)직영 충대앞",
+   "official": [
+    "지에스칼텍스(주)충대앞주유소"
+   ]
+  },
+  "szvrjw6": {
+   "name": "현대오일뱅크(주)직영세종관문셀프",
+   "official": [
+    "현대오일뱅크(주)직영세종관문셀프"
+   ]
+  },
+  "sqjlctw": {
+   "name": "지에스칼텍스(주)북유성IC주유소",
+   "official": [
+    "지에스칼텍스(주)북유성IC주유소"
+   ]
+  },
+  "syrwk1e": {
+   "name": "지에스칼텍스(주)덕명주유소",
+   "official": [
+    "지에스칼텍스(주)덕명주유소"
+   ]
+  },
+  "sx3olkd": {
+   "name": "현대오일뱅크(주)송강주유소",
+   "official": [
+    "현대오일뱅크(주)송강주유소"
+   ]
+  },
+  "s3ah78p": {
+   "name": "현대오일뱅크(주)직영 스마트셀프",
+   "official": [
+    "현대오일뱅크(주)직영 스마트셀프"
+   ]
+  },
+  "s1v2n56l": {
+   "name": "현대오일뱅크 (주)직영 대전청사셀",
+   "official": [
+    "현대오일뱅크 (주)직영 대전청사셀"
+   ]
+  },
+  "s1swf4bi": {
+   "name": "중도석유(주)오정동주유소",
+   "official": [
+    "중도석유(주)오정동주유소"
+   ]
+  },
+  "s164zman": {
+   "name": "대성셀프주유소",
+   "official": [
+    "현대오일뱅크(주)직영산내셀프주유"
+   ]
+  },
+  "s1a2elks": {
+   "name": "씨앤에스유통(주)구도일주유소 도",
+   "official": [
+    "씨앤에스유통(주)구도일주유소 도"
+   ]
+  },
+  "s16p67xj": {
+   "name": "현대정유(주)충무주유소",
+   "official": [
+    "현대정유(주)충무주유소"
+   ]
+  },
+  "s1d8nlkr": {
+   "name": "극동유화(주)한밭주유소",
+   "official": [
+    "극동유화(주)한밭주유소"
+   ]
+  },
+  "sy0rpx9": {
+   "name": "현대오일뱅크(주)직영 4공단주유소",
+   "official": [
+    "현대오일뱅크(주)직영 4공단주유소"
+   ]
+  },
+  "saw7mxz": {
+   "name": "씨앤에스유통 ㈜호수공원주유소",
+   "official": [
+    "씨앤에스유통 ㈜호수공원주유소"
+   ]
+  },
+  "s17ug7ec": {
+   "name": "우리하나에너지(주)우리셀프주유소",
+   "official": [
+    "우리하나에너지(주)우리셀프주유소"
+   ]
+  },
+  "sv6ljla": {
+   "name": "(주)동건에너지",
+   "official": [
+    "현대오일뱅크(주)직영 만년교셀프"
+   ]
+  },
+  "s163ax9l": {
+   "name": "중도석유(주)월드컵주유소",
+   "official": [
+    "중도석유(주)월드컵주유소"
+   ]
+  },
+  "s4ja4h3": {
+   "name": "현대오일뱅크(주)직영 럭키셀프주",
+   "official": [
+    "현대오일뱅크(주)직영 럭키셀프주"
+   ]
+  },
+  "s1vvuk9w": {
+   "name": "현대오일뱅크 (주)직영 대덕산단주유소",
+   "official": [
+    "현대오일뱅크 (주)직영 대덕산단주유소"
+   ]
+  },
+  "s1d8ly3x": {
+   "name": "내트럭(주)남대전사업소",
+   "official": [
+    "내트럭(주)남대전사업소"
+   ]
+  },
+  "s1298igx": {
+   "name": "현대오일뱅크(주)직영중촌셀프주유",
+   "official": [
+    "현대오일뱅크(주)직영중촌셀프주유"
+   ]
+  },
+  "s15nn8qa": {
+   "name": "㈜농협유통 하나로주유소",
+   "official": [
+    "㈜농협유통 하나로주유소"
+   ]
+  },
+  "sqoy9bd": {
+   "name": "현대오일뱅크(주)직영 노은주유소",
+   "official": [
+    "현대오일뱅크(주)직영 노은주유소"
+   ]
+  },
+  "sgcv1vt": {
+   "name": "제이에너지(주)대덕밸리주유소",
+   "official": [
+    "지에스칼텍스(주)대덕밸리주유소"
+   ]
+  },
+  "sl10w6z": {
+   "name": "중도석유(주)대덕주유소",
+   "official": [
+    "중도석유(주)대덕주유소"
+   ]
+  },
+  "sogjt8a": {
+   "name": "GS칼텍스(주)직영정다운점",
+   "official": [
+    "지에스칼텍스(주)정다운주유소"
+   ]
+  },
+  "s1cg0dbq": {
+   "name": "중도석유도마동주유소",
+   "official": [
+    "중도석유도마동주유소"
+   ]
+  },
+  "sn6ojr3": {
+   "name": "서대전농협주유소",
+   "official": [
+    "서대전농협주유소"
+   ]
+  },
+  "sq9twng": {
+   "name": "현대오일뱅크(주)직영 동원주유소",
+   "official": [
+    "현대오일뱅크(주)직영 동원주유소"
+   ]
+  },
+  "sz58v4u": {
+   "name": "(주)에스엠넷 대전이데아주유소",
+   "official": [
+    "(주)에스엠넷 대전이데아주유소"
+   ]
+  },
+  "s191ycuv": {
+   "name": "코끼리셀프주유소",
+   "official": [
+    "코끼리셀프주유소"
+   ]
+  },
+  "s1e1jm09": {
+   "name": "유성IC (메가허브점)",
+   "official": [
+    "유성IC (메가허브점)"
+   ]
+  },
+  "s1636irb": {
+   "name": "(유)용명에너지 신대전셀프주유소",
+   "official": [
+    "(유)용명에너지 신대전셀프주유소"
+   ]
+  },
+  "s1yphmgv": {
+   "name": "(주)에스에이치에너지영풍",
+   "official": [
+    "영풍에너지(주)"
+   ]
+  },
+  "s2xcwzn": {
+   "name": "오정동SM셀프주유소",
+   "official": [
+    "오정동SM셀프주유소"
+   ]
+  },
+  "s1dcjocu": {
+   "name": "SK네트웍스(주)대전흥국",
+   "official": [
+    "(주)남강 중앙로셀프주유소"
+   ]
+  },
+  "scs5o2o": {
+   "name": "케이피에스 서대전아이씨 롯데마트 주유소",
+   "official": [
+    "케이피에스 서대전아이씨 롯데마트 주유소"
+   ]
+  },
+  "s4wm41h": {
+   "name": "진성주유소",
+   "official": [
+    "(주)제이에이치대성신연금지점"
+   ]
+  },
+  "s1io1ema": {
+   "name": "판암하늘셀프주유소",
+   "official": [
+    "판암하늘셀프주유소"
+   ]
+  },
+  "s1a3mi26": {
+   "name": "위성주유소",
+   "official": [
+    "위성주유소"
+   ]
+  },
+  "sn7c6xo": {
+   "name": "아원주유소",
+   "official": [
+    "아원주유소"
+   ]
+  },
+  "sdpeg7i": {
+   "name": "대양석유(주)대덕주유소",
+   "official": [
+    "대덕주유소"
+   ]
+  },
+  "s1tn8fw1": {
+   "name": "대성주유소",
+   "official": [
+    "대성주유소"
+   ]
+  },
+  "swc6z18": {
+   "name": "(주)덕성에너지 대전지점",
+   "official": [
+    "(주) 뉴월드에너지"
+   ]
+  },
+  "sku41jm": {
+   "name": "은빛주유소",
+   "official": [
+    "은빛주유소"
+   ]
+  },
+  "s1d9z6en": {
+   "name": "굿모닝주유소",
+   "official": [
+    "굿모닝주유소"
+   ]
+  },
+  "s166l4km": {
+   "name": "SK네트웍스(주)첨단주유소",
+   "official": [
+    "첨단셀프주유소"
+   ]
+  },
+  "s1cyrup4": {
+   "name": "(주)행복가득셀프",
+   "official": [
+    "(주)행복가득셀프"
+   ]
+  },
+  "sk3276y": {
+   "name": "KH에너지직영하이웨이주유소",
+   "official": [
+    "KH에너지(주)직영 하이웨이주유소"
+   ]
+  },
+  "s113kbai": {
+   "name": "케이에이치(KH)에너지(주)직영 둔산주유소",
+   "official": [
+    "KH에너지(주)직영 둔산주유소"
+   ]
+  },
+  "s1ackftn": {
+   "name": "케이에이치(KH)에너지(주)직영태양주유소",
+   "official": [
+    "케이에이치(KH)에너지(주)직영태양주유소"
+   ]
+  },
+  "ss8pqk0": {
+   "name": "동일석유 (주) 대전주유소",
+   "official": [
+    "동일석유 (주) 대전주유소"
+   ]
+  },
+  "s1otmjwj": {
+   "name": "지에스칼텍스(주)현암주유소",
+   "official": [
+    "지에스칼텍스(주)현암주유소"
+   ]
+  },
+  "sdaua9o": {
+   "name": "우리셋셀프주유소",
+   "official": [
+    "우리셋셀프주유소"
+   ]
+  },
+  "s12hzmmx": {
+   "name": "(주)대연에너지강변주유소",
+   "official": [
+    "선인에너지(주) 강변주유소"
+   ]
+  },
+  "s1hg2ob5": {
+   "name": "남선석유(주)계백셀프주유소",
+   "official": [
+    "남선석유(주)계백셀프주유소"
+   ]
+  },
+  "sgjgwgg": {
+   "name": "구봉산셀프주유소",
+   "official": [
+    "지에스칼텍스(주)구봉산셀프주유소"
+   ]
+  },
+  "s1gdlel6": {
+   "name": "(주)대동현대셀프",
+   "official": [
+    "에이치디현대오일뱅크 (주)직영대동현대셀프주유소"
+   ]
+  },
+  "s7mkrng": {
+   "name": "SK에너지(주) 엑스포주유소",
+   "official": [
+    "대양석유(주)엑스포주유소"
+   ]
+  }
+ },
+ "check": [
+  {
+   "official": "(주)퍼스트오일 직영 도서관주유소",
+   "address": "대전 중구 보문산로353 (문화동)",
+   "ours": [
+    {
+     "id": "s1nmufej",
+     "names": [
+      "도서관셀프주유소"
+     ]
+    }
+   ]
+  }
+ ]
+}

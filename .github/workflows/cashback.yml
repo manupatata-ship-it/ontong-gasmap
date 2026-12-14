@@ -1,0 +1,33 @@
+name: 캐시백 안 되는 주유소 받기
+on:
+  schedule:
+    - cron: '10 20 * * *'   # 매일 오전 5시 10분 (한국 시간)
+  workflow_dispatch: {}
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/fetch-cashback.mjs'
+      - '.github/workflows/cashback.yml'
+permissions:
+  contents: write
+concurrency:
+  group: cashback
+  cancel-in-progress: false
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node scripts/fetch-cashback.mjs
+      - name: 바뀐 목록 저장
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add cashback-excluded.json cashback-status.json 2>/dev/null || git add cashback-status.json
+          git diff --cached --quiet && exit 0
+          git commit -m "캐시백 안 되는 주유소 목록 갱신"
+          for i in 1 2 3; do git pull --rebase -q origin main && git push && break; sleep 5; done
