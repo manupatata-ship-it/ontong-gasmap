@@ -266,7 +266,7 @@ select.wide{padding:0 12px;border:0}
 {"addr":"대전 동구 계족로249 (소제동)","gu":"동구","names":["일등주유소"],"lat":36.339555,"lng":127.437721},
 {"addr":"대전 서구 구봉로208 (관저동)","gu":"서구","names":["구봉산셀프주유소","지에스칼텍스(주)구봉산셀프주유소"],"lat":36.297854,"lng":127.345474,"loc":"opinet"},
 {"addr":"대전 대덕구 아리랑로73 (읍내동)","gu":"대덕구","names":["(주) 차세대주유소"],"lat":36.376659,"lng":127.413268,"loc":"opinet"},
-{"addr":"대전 서구 변동로114 (변동)","gu":"서구","names":["현대셀프주유소"],"lat":36.323915,"lng":127.38394},
+{"addr":"대전 서구 변동로114 (변동)","gu":"서구","names":["현대셀프주유소"],"lat":36.323309,"lng":127.3852,"loc":"opinet"},
 {"addr":"대전 대덕구 동서대로1772 (비래동,대원주유소)","gu":"대덕구","names":["현대오일뱅크(주)직영 대원셀프주","SK네트웍스(주)대원셀프주유"],"lat":36.353716,"lng":127.444124,"loc":"opinet"},
 {"addr":"대전 유성구 유성대로1495 (화암동)","gu":"유성구","names":["북대전주유소"],"lat":36.409541,"lng":127.380186,"loc":"opinet"},
 {"addr":"대전 서구 대덕대로384 (만년동)","gu":"서구","names":["삼정주유소"],"lat":36.367046,"lng":127.379876,"loc":"opinet"},
@@ -291,7 +291,7 @@ select.wide{padding:0 12px;border:0}
 {"addr":"대전 유성구 유성대로1647, 주유소 (전민동)","gu":"유성구","names":["케이케이(주) 대전중앙주유소"],"lat":36.40043,"lng":127.39251,"loc":"opinet"},
 {"addr":"대전 대덕구 신탄진로519 (상서동)","gu":"대덕구","names":["상서현대셀프","상서주유소"],"lat":36.425403,"lng":127.419649,"loc":"opinet"},
 {"addr":"대전 대덕구 한밭대로1180 (중리동)","gu":"대덕구","names":["(주) 대성바이오","(주)태석","대성주유소","신대성주유소"],"lat":36.358695,"lng":127.42957,"loc":"opinet"},
-{"addr":"대전 중구 대종로103 (옥계동)","gu":"중구","names":["옥계주유소","(주)좋은주유소","옥계셀프주유소"],"lat":36.34456,"lng":127.405185},
+{"addr":"대전 중구 대종로103 (옥계동)","gu":"중구","names":["옥계주유소","(주)좋은주유소","옥계셀프주유소"],"lat":36.301803,"lng":127.451651,"loc":"opinet"},
 {"addr":"대전 서구 계룡로344 (갈마동)","gu":"서구","names":["중동주유소"],"lat":36.353704,"lng":127.367101,"loc":"opinet"},
 {"addr":"대전 대덕구 동서대로1811 (송촌동)","gu":"대덕구","names":["대양석유(주)대덕주유소","대덕주유소","(주)도우상사","주식회사 도우상사"],"lat":36.357263,"lng":127.445169,"loc":"opinet"},
 {"addr":"대전 대덕구 신탄진로386 (와동)","gu":"대덕구","names":["(주)에스에이치에너지와동셀프주유소","와동주유소"],"lat":36.414367,"lng":127.424292,"loc":"opinet"},
@@ -369,7 +369,7 @@ select.wide{padding:0 12px;border:0}
 {"addr":"대전 유성구 한밭대로305 (장대동)","gu":"유성구","names":["한밭대로주유소"],"lat":36.365821,"lng":127.334765,"loc":"opinet"},
 {"addr":"대전 서구 도산로123 (도마동)","gu":"서구","names":["도마진실주유소"],"lat":36.319627,"lng":127.377388,"loc":"opinet"},
 {"addr":"대전 서구 동서대로1120 (변동)","gu":"서구","names":["우리하나에너지(주)우리셀프주유소"],"lat":36.328111,"lng":127.38494,"loc":"opinet"},
-{"addr":"대전 대덕구 신탄진로1 (읍내동)","gu":"대덕구","names":["씨제이대한통운(주)대전주유"],"lat":36.442095,"lng":127.428899},
+{"addr":"대전 대덕구 신탄진로1 (읍내동)","gu":"대덕구","names":["씨제이대한통운(주)대전주유"],"lat":36.384189,"lng":127.425261,"loc":"opinet"},
 {"addr":"대전 동구 한밭대로1315 (용전동)","gu":"동구","names":["호원주유소"],"lat":36.35227,"lng":127.441171,"loc":"opinet"},
 {"addr":"대전 동구 계족로305 (성남동)","gu":"동구","names":["㈜인선 괴정 셀프주유소"],"lat":36.339555,"lng":127.437721},
 {"addr":"대전 유성구 가정로27 (신성동)","gu":"유성구","names":["SK네트웍스(주)첨단주유소","첨단셀프주유소"],"lat":36.384577,"lng":127.346265,"loc":"opinet"},
@@ -502,7 +502,9 @@ select.wide{padding:0 12px;border:0}
 ]}
 </script>
 <!-- 캐시백 안 되는 주유소(연매출 30억 초과 가맹점) id 목록: 처음 열 때 바로 숨기려고 넣어 둔 것. 매일 새 목록(cashback-excluded.json)을 받으면 그걸 쓴다. -->
-<script id="cashback-data" type="application/json">{"updatedAt":"2026-12-14 15:31","ids":["s101i1qd","s110hnor","s113kbai","s11vetz5","s1298igx","s12hzmmx","s130i8n4","s134lyse","s134p2f3","s13huiu7","s13jflmy","s147c34r","s14qygbt","s15nn8qa","s15nt9qo","s1636irb","s163ax9l","s1642v0e","s164zman","s166l4km","s16p67xj","s17ug7ec","s17wkizj","s182m045","s191ycuv","s19c141t","s19doga1","s1a2elks","s1a3mi26","s1a7azki","s1ackftn","s1bt7vb4","s1cg0dbq","s1cyrup4","s1d8ly3x","s1d8nlkr","s1d9z6en","s1dcjocu","s1dqzpgu","s1e1jm09","s1efeoia","s1eg9xip","s1eqnowg","s1f273aq","s1ftkz6f","s1g87d3u","s1gdlel6","s1gqm3pe","s1gty1y2","s1gtz6q9","s1h2vzew","s1hg2ob5","s1iejfvj","s1io1ema","s1j11314","s1l3d0wf","s1lrr7mo","s1lst8x","s1mavl89","s1nmufej","s1otmjwj","s1pjj4wy","s1qviuiz","s1r9hdpw","s1rr7a2f","s1sjiuhh","s1swf4bi","s1tn8fw1","s1v2d3ph","s1v2n56l","s1vvuk9w","s1w4by85","s1x14uom","s1xfxyr8","s1xowthz","s1ymwz4r","s1yphmgv","s2xcwzn","s35zi5w","s3ah78p","s49doa3","s4ja4h3","s4vytiz","s4wm41h","s4yji23","s58xxcq","s5oz1m","s6633a7","s6wf6rb","s7mkrng","s7qbsba","s93a0nh","sap6qbt","saw7mxz","sbnwvwf","sbq2use","scs5o2o","sd9s2k","sdaua9o","sdpeg7i","sgcv1vt","sgjgwgg","she1d6e","siux34c","sjoqa7h","sk0ui59","sk3276y","skhsp2a","sks4lsi","sku41jm","sl10w6z","slrdykh","sn6ojr3","sn7c6xo","snlyvyu","sogjt8a","spgj1dd","sq9twng","sqjlctw","sqoy9bd","srw912b","srzm07q","ss8pqk0","st76njf","stu3mnz","su0tben","sucgpdv","sv6ljla","swby98n","swc6z18","swwe7o2","sx3olkd","sxj8yog","sy0rpx9","syrwk1e","syt4us9","sz58v4u","sz5vlky","szcq5e","szlix1m","szvrjw6"]}</script>
+<script id="cashback-data" type="application/json">{"updatedAt":"2026-12-14 19:16","ids":["s101i1qd","s110hnor","s113kbai","s11vetz5","s1298igx","s12hzmmx","s130i8n4","s134lyse","s134p2f3","s13huiu7","s13jflmy","s147c34r","s15nn8qa","s15nt9qo","s1636irb","s163ax9l","s1642v0e","s164zman","s166l4km","s16p67xj","s17ug7ec","s17wkizj","s182m045","s191ycuv","s19c141t","s19doga1","s1a2elks","s1a3mi26","s1a7azki","s1ackftn","s1bt7vb4","s1cg0dbq","s1cyrup4","s1d8ly3x","s1d8nlkr","s1d9z6en","s1dcjocu","s1dqzpgu","s1e1jm09","s1efeoia","s1eg9xip","s1ftkz6f","s1g87d3u","s1gqm3pe","s1gty1y2","s1gtz6q9","s1h2vzew","s1hg2ob5","s1iejfvj","s1io1ema","s1j11314","s1l3d0wf","s1lrr7mo","s1lst8x","s1mavl89","s1otmjwj","s1pjj4wy","s1qviuiz","s1r9hdpw","s1rr7a2f","s1sjiuhh","s1swf4bi","s1tn8fw1","s1v2d3ph","s1v2n56l","s1vvuk9w","s1w4by85","s1xfxyr8","s1xowthz","s1ymwz4r","s1yphmgv","s2xcwzn","s3ah78p","s49doa3","s4ja4h3","s4vytiz","s4wm41h","s4yji23","s58xxcq","s5oz1m","s6633a7","s6wf6rb","s7mkrng","s7qbsba","s93a0nh","sap6qbt","saw7mxz","sbnwvwf","sbq2use","scs5o2o","sd9s2k","sdaua9o","sgjgwgg","siux34c","sjoqa7h","sk0ui59","sk3276y","skhsp2a","sks4lsi","sku41jm","sl10w6z","slrdykh","sn6ojr3","sn7c6xo","snlyvyu","sogjt8a","spgj1dd","sq9twng","sqjlctw","sqoy9bd","srw912b","srzm07q","ss8pqk0","st76njf","stu3mnz","su0tben","sucgpdv","swby98n","swc6z18","swwe7o2","sx3olkd","sxj8yog","sy0rpx9","syrwk1e","syt4us9","sz58v4u","sz5vlky","szcq5e","szlix1m","szvrjw6"]}</script>
+<!-- 오피넷(모든 주유소가 가격을 신고하는 곳)에 없어 문 닫았거나 옛 기록으로 보이는 가맹점. 2026-12-14 전체 점검, 사용자 승인 -->
+<script id="closed-data" type="application/json">{"checkedAt":"2026-12-14","ids":["s10ani3f","s14o3tpv","s14p8iag","s16fiqhb","s18348pj","s197l2pa","s19h4tpy","s1bixhi9","s1d8l8c","s1fvsfeg","s1hl7gm2","s1i5ej34","s1jqdnfi","s1kvm4nd","s1lyfo6m","s1mghnht","s1mm3q6m","s1ofgsww","s1romaae","s1s6wy6b","s1vv1nrw","s1w7n9d5","s1ygdl42","s3h4wzw","s8ocn0s","s8t2qf6","sc967no","sdzfbsc","sg97knk","sisznj5","skwt85a","sqvwkpe","svtisii","sxbj5me","sxz61pc","syu714b"]}</script>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
 <script>
@@ -511,7 +513,7 @@ select.wide{padding:0 12px;border:0}
    1. 설정: 지도 타일과 주소→좌표 변환은 여기 한 곳에서만 바꾼다
    ========================================================= */
 // 버전: 큰 변화.기능 추가.수정 (0.x는 앱 등록 전 시험판). 바꿀 때마다 올리고 CHANGELOG.md에 적는다.
-const APP_VERSION = '0.12.1';
+const APP_VERSION = '0.13.0';
 const CONFIG = {
   center: [36.3504, 127.3845], zoom: 12,
   bounds: { south: 36.18, west: 127.24, north: 36.50, east: 127.56 },
@@ -618,7 +620,10 @@ let DATA_INFO, STATIONS, ALL_STATIONS;
    숨기기만 하고 이 폰에 저장된 위치·즐겨찾기는 지우지 않는다. */
 let HIDDEN = new Set(), HIDDEN_AT = '';
 try { const b = JSON.parse(document.getElementById('cashback-data').textContent); HIDDEN = new Set(b.ids || []); HIDDEN_AT = b.updatedAt || ''; } catch (e) { /* 없으면 숨김 없이 */ }
-function applyHidden() { STATIONS = ALL_STATIONS.filter(s => !HIDDEN.has(s.id)); }
+// 문 닫았거나 옛 기록으로 보이는 가맹점(오피넷에 없음)도 같이 뺀다.
+let CLOSED = new Set();
+try { CLOSED = new Set(JSON.parse(document.getElementById('closed-data').textContent).ids || []); } catch (e) { /* 없으면 그대로 */ }
+function applyHidden() { STATIONS = ALL_STATIONS.filter(s => !HIDDEN.has(s.id) && !CLOSED.has(s.id)); }
 function loadDataset() {
   const ds = store.dataset || BUILTIN;
   DATA_INFO = { source: ds.source, baseDate: ds.baseDate, category: ds.category, fromUser: !!store.dataset };
@@ -1199,12 +1204,12 @@ const PAGES = {
     <div class="box">
       <h4>온통대전 가맹점(주유소) 목록</h4>
       <p>출처: 공공데이터포털, <a href="https://www.data.go.kr/data/15178402/fileData.do" target="_blank" rel="noopener">대전광역시_온통대전 가맹점 정보</a> (제공: 대전광역시)</p>
-      <div class="note">기준일 ${esc(DATA_INFO.baseDate)}. 업종이 주유소인 곳만 골라 같은 주소를 하나로 합쳤어요(${ALL_STATIONS.length}곳). 이용허락범위: 제한 없음.</div>
+      <div class="note">기준일 ${esc(DATA_INFO.baseDate)}. 업종이 주유소인 곳만 골라 같은 주소를 하나로 합쳤어요(${ALL_STATIONS.length}곳). 이 중 오피넷에 없어 문 닫았거나 옛 기록으로 보이는 ${ALL_STATIONS.filter(s => CLOSED.has(s.id)).length}곳은 뺐어요. 이용허락범위: 제한 없음.</div>
     </div>
     <div class="box">
       <h4>캐시백 안 되는 주유소</h4>
       <p>출처: 대전사랑카드 <a href="https://cdn.nmcs.co.kr/zdata/merchant/20260331/daejeon_market_list.html" target="_blank" rel="noopener">가맹점 검색</a>(연매출 30억 초과 가맹점은 캐시백 제공 불가)</p>
-      <div class="note">이 목록에 있는 주유소 ${ALL_STATIONS.length - STATIONS.length}곳은 결제는 되지만 캐시백이 안 돼서 지도와 목록에서 뺐어요.${HIDDEN_AT ? ` ${esc(HIDDEN_AT)} 기준.` : ''} 매일 한 번 새로 받아 와요.</div>
+      <div class="note">이 목록에 가맹점 이름이 그대로 있는 주유소 ${ALL_STATIONS.filter(s => HIDDEN.has(s.id) && !CLOSED.has(s.id)).length}곳은 결제는 되지만 캐시백이 안 돼서 지도와 목록에서 뺐어요.${HIDDEN_AT ? ` ${esc(HIDDEN_AT)} 기준.` : ''} 매일 한 번 새로 받아 와요.</div>
     </div>
     <div class="box">
       <h4>기름 가격과 주유소 위치</h4>

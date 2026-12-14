@@ -62,20 +62,25 @@ const norm = s => String(s || '').replace(/\s+/g, ' ').trim();
 const addrKey = a => norm(a).replace(/\s*\(.*\)$/, '').split(',')[0].trim();
 const hashId = s => { let h = 2166136261; for (const c of s) { h ^= c.codePointAt(0); h = Math.imul(h, 16777619); } return 's' + (h >>> 0).toString(36); };
 const road = a => addrKey(a).replace(/\s+/g, '');
-const CORP = /\(주\)|㈜|주식회사|\(유\)|유한회사|\(재\)/g;
-const BRANDS = /(에이치디현대오일뱅크|HD현대오일뱅크|현대오일뱅크|현대정유|지에스칼텍스|GS칼텍스|에스케이에너지|SK에너지|에스케이|에쓰오일|S-OIL|에스오일|극동유화|SK)/gi;
-const core = n => norm(n).replace(CORP, ' ').replace(BRANDS, ' ').replace(/직영/g, ' ').replace(/[()\s·.,-]/g, '').toLowerCase();
-const same = (a, b) => a === b || (Math.min(a.length, b.length) >= 3 && (a.includes(b) || b.includes(a)));
-const ours = ds.stations.map(s => ({ id: hashId(addrKey(s.addr)), addr: norm(s.addr), names: s.names, road: road(s.addr), cores: s.names.map(core) }));
+// 가맹점 이름은 글자 그대로 비교한다(띄어쓰기와 ㈜·주식회사 표기만 맞춤).
+// '(주)탄방주유소'와 '탄방주유소'처럼 같은 자리라도 이름이 다르면 다른 사업자(새 가맹점)일 수 있어 숨기지 않는다.
+const raw = n => norm(n).replace(/㈜/g, '(주)').replace(/주식회사\s*/g, '(주)').replace(/\s+/g, '').toLowerCase();
+const ours = ds.stations.map(s => ({ id: hashId(addrKey(s.addr)), addr: norm(s.addr), names: s.names, road: road(s.addr), raws: s.names.map(raw) }));
 
-// 상호가 달라 자동 판정은 애매하지만 사용자가 같은 곳으로 보고 숨기기로 한 주소(도로명, 띄어쓰기 없이)
-const CONFIRMED_SAME = [
-  '대전중구보문산로353' // 도서관셀프주유소 = 공식 목록 '(주)퍼스트오일 직영 도서관주유소' (2026-12-14 사용자 선택)
+// 목록에 옛 가맹점 이름이 있지만 지금 운영자(오피넷 현재 이름)가 다른 사업자라 숨기지 않는 주소(도로명, 띄어쓰기 없이).
+// 2026-12-14 전체 점검에서 확인, 사용자 승인.
+const OPERATOR_CHANGED = [
+  '대전대덕구동서대로1811', // 목록 '대덕주유소' / 지금 대양석유㈜ 대덕주유소
+  '대전대덕구동서대로1787', // 목록 '(주)메이저플러스' / 지금 대전IC주유소 삼승유화㈜직영1호점
+  '대전유성구현충원로201',  // 목록 '계림주유소' / 지금 필승주유소
+  '대전서구계룡로202',      // 목록 '현대오일뱅크(주)직영 만년교셀프' / 지금 (주)동건에너지 만년교셀프주유소
+  '대전중구문화로97',       // 목록 '동건셀프주유소' / 지금 동성셀프주유소
+  '대전서구동서대로1081'    // 목록 '황금주유소' / 지금 대양석유㈜ 내동주유소
 ];
 const hidden = {}, check = [];
 for (const o of official) {
-  const oc = core(o.name), at = ours.filter(s => s.road === road(o.address));
-  const hit = at.filter(s => s.cores.some(c => same(c, oc)) || CONFIRMED_SAME.includes(s.road));
+  const on = raw(o.name), at = ours.filter(s => s.road === road(o.address));
+  const hit = at.filter(s => s.raws.includes(on) && !OPERATOR_CHANGED.includes(s.road));
   for (const s of hit) (hidden[s.id] ||= { name: s.names[0], official: [] }).official.includes(o.name) || hidden[s.id].official.push(o.name);
   if (!hit.length && at.length) check.push({ official: o.name, address: norm(o.address), ours: at.map(s => ({ id: s.id, names: s.names })) });
 }

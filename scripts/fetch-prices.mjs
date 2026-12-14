@@ -90,6 +90,17 @@ const sim = (a, b) => { const A = bigrams(a), B = bigrams(b); if (!A.size || !B.
 const dice = (a, b) => { const A = bigrams(a), B = bigrams(b); if (!A.size || !B.size) return 0; let n = 0; for (const g of A) if (B.has(g)) n++; return 2 * n / (A.size + B.size); };
 const opList = [...op.entries()].map(([uni, e]) => ({ uni, ...e }));
 const pairs = [];
+// 이름 정리 규칙으로는 짝이 안 맞지만 같은 곳으로 확인한 주유소(우리 id → 오피넷 UNI_ID, 2026-12-14 전체 점검)
+const FIXED = {
+  sqwyxsw: 'A0013807',  // 현대셀프주유소(서구 변동로114)
+  suo63cf: 'A0003125',  // 옥계주유소(중구 대종로103)
+  s1gutzzz: 'A0000652', // 씨제이대한통운(주)대전주유 = CJ대한통운㈜ 대전지사주유소(대덕구 신탄진로1)
+  scs5o2o: 'A0016827'   // 케이피에스 서대전아이씨 롯데마트 주유소(유성구 유성대로26-37)
+};
+for (const [sid, uni] of Object.entries(FIXED)) {
+  const s = ours.find(x => x.id === sid), o = opList.find(x => x.uni === uni);
+  if (s && o) pairs.push({ s, o, score: 1e9, d: 0, n: 1 });
+}
 for (const s of ours) for (const o of opList) {
   const d = Math.hypot(s.x - o.x, s.y - o.y);
   const n = Math.max(...s.names.map(nm => sim(nm, o.name)));   // 한쪽 이름이 다른 쪽에 들어 있는 정도
