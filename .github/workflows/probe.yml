@@ -1,0 +1,21 @@
+name: probe
+on:
+  push:
+    branches: [probe-cashback]
+permissions:
+  contents: write
+jobs:
+  p:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          mkdir -p probe
+          curl -sSL -A "Mozilla/5.0" -o probe/page.html "https://cdn.nmcs.co.kr/zdata/merchant/20260331/daejeon_market_list.html" -w '%{http_code} %{size_download}\n' > probe/status.txt 2>&1 || true
+          head -c 6000 probe/page.html > probe/head.txt || true
+          grep -oE '(src|href)="[^"]+"|https?://[^"'"'"' )]+|[A-Za-z0-9_./-]+\.(json|js|csv|xlsx)' probe/page.html | sort -u > probe/urls.txt || true
+          tail -c 6000 probe/page.html > probe/tail.txt || true
+          rm probe/page.html
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add probe && git commit -m probe && git push
