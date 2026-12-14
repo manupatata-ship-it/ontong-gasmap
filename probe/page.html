@@ -1,0 +1,4253 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>대전사랑카드 가맹점 검색</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --green: #009B48;
+      --green-light: #e8fde7;
+      --gray-bg: #f5f6f8;
+      --gray-border: #e2e5ea;
+      --gray-text: #6b7280;
+      --dark: #1a1d23;
+      --white: #ffffff;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Noto Sans KR', sans-serif;
+      background: var(--gray-bg);
+      color: var(--dark);
+      min-height: 100vh;
+    }
+
+    /* ───── HERO HEADER ───── */
+    .hero-header {
+      background: var(--green);
+      text-align: center;
+      padding: 32px 24px;
+    }
+    .hero-logo {
+      width: 445px;
+      height: auto;
+      margin-bottom: 14px;
+    }
+    .hero-title {
+      font-size: 22px;
+      font-weight: 700;
+      color: #ffffff;
+      line-height: 1.6;
+      letter-spacing: 0.02em;
+    }
+    .hero-body {
+      font-size: 14px;
+      font-weight: 400;
+      color: #ffffff;
+      line-height: 1.9;
+      margin-top: 14px;
+    }
+    .hero-highlight {
+      font-weight: 700;
+      color: #ffe066;
+    }
+
+    /* ───── SEARCH SECTION ───── */
+    .search-section {
+      max-width: 960px;
+      margin: 24px auto 0;
+      padding: 0 16px;
+    }
+    .search-card {
+      background: var(--white);
+      border-radius: 14px;
+      padding: 28px 28px 24px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.07);
+    }
+    .search-card h2 {
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 16px;
+      color: var(--dark);
+    }
+    .search-bar {
+      display: flex;
+      gap: 8px;
+    }
+    .search-input {
+      flex: 1;
+      border: 1.5px solid var(--gray-border);
+      border-radius: 8px;
+      padding: 12px 16px;
+      font-family: 'Noto Sans KR', sans-serif;
+      font-size: 14px;
+      color: var(--dark);
+      transition: border-color .2s, box-shadow .2s;
+    }
+    .search-input:focus {
+      outline: none;
+      border-color: var(--green);
+      box-shadow: 0 0 0 3px rgba(0,155,72,0.15);
+    }
+    .search-input::placeholder { color: #adb5bd; }
+    .btn-search {
+      background: var(--green);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 0 26px;
+      font-family: 'Noto Sans KR', sans-serif;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .btn-search:active { transform: scale(.97); }
+    .btn-reset {
+      background: var(--gray-bg);
+      color: var(--gray-text);
+      border: 1.5px solid var(--gray-border);
+      border-radius: 8px;
+      padding: 0 16px;
+      font-family: 'Noto Sans KR', sans-serif;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    /* ───── RESULTS SECTION ───── */
+    .results-section {
+      max-width: 960px;
+      margin: 20px auto 40px;
+      padding: 0 16px;
+    }
+    .results-header {
+      display: flex;
+      align-items: center;
+      margin-bottom: 12px;
+      padding: 0 2px;
+    }
+    .results-count {
+      font-size: 13px;
+      color: var(--gray-text);
+    }
+    .results-count strong {
+      color: var(--green);
+      font-weight: 700;
+    }
+
+    /* ───── TABLE ───── */
+    .results-table-wrap {
+      background: var(--white);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.07);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    thead tr {
+      background: var(--green);
+      color: #fff;
+    }
+    thead th {
+      padding: 13px 16px;
+      text-align: left;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+    }
+    tbody tr {
+      border-bottom: 1px solid var(--gray-border);
+    }
+    tbody tr:last-child { border-bottom: none; }
+    tbody td {
+      padding: 14px 16px;
+      font-size: 13px;
+      color: var(--dark);
+    }
+    .merchant-name {
+      font-weight: 600;
+      font-size: 14px;
+    }
+
+    /* ───── EMPTY STATE ───── */
+    .empty-state {
+      text-align: center;
+      padding: 60px 20px;
+      color: var(--gray-text);
+    }
+    .empty-state p { font-size: 14px; line-height: 1.7; }
+
+    /* ───── FOOTER ───── */
+    footer {
+      text-align: center;
+      padding: 24px;
+      font-size: 24px;
+      color: var(--gray-text);
+      border-top: 1px solid var(--gray-border);
+      background: var(--white);
+      margin-top: 20px;
+    }
+    footer strong { color: var(--dark); }
+
+    /* ───── RESPONSIVE ───── */
+    @media (max-width: 640px) {
+      .hero-title { font-size: 17px; }
+      .hero-body { font-size: 13px; }
+      thead th:nth-child(2), tbody td:nth-child(2) { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- HERO HEADER -->
+<div class="hero-header">
+<img src="logo.png" alt="logo">
+<p class="hero-title">대전사랑카드 영중소 가맹점 등급 재산정 안내</p>
+  <p class="hero-body">
+    4월 1일 00시 부로 대전사랑카드의 가맹점 매출 등급이 재산정 됩니다.<br/>
+    이에따라 캐시백 혜택 제공 가능 가맹점의 변동되어 대전사랑카드 이용 전<br/>
+    이용 가맹점의 캐시백 혜택 제공 가능 여부 확인 후 이용 바랍니다.<br/>
+    <span class="hero-highlight">(연매출 30억 초과 가맹점은 대전사랑카드 캐시백 제공 불가)</span>
+  </p>
+</div>
+
+<!-- SEARCH -->
+<div class="search-section">
+  <div class="search-card">
+    <h2>가맹점 검색</h2>
+    <div class="search-bar">
+      <input type="text" class="search-input" id="searchInput" placeholder="가맹점명 또는 주소를 입력하세요" />
+      <button class="btn-search" onclick="doSearch()">검색</button>
+      <button class="btn-reset" onclick="resetSearch()">초기화</button>
+    </div>
+  </div>
+</div>
+
+<!-- RESULTS -->
+<div class="results-section">
+  <div class="results-header">
+    <div class="results-count">검색 결과: <strong id="countText">0</strong>건</div>
+  </div>
+  <div class="results-table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>가맹점명</th>
+          <th>사업자명(뒷번호 기준 5자리)</th>
+          <th>주소</th>
+          <th>업종명</th>
+        </tr>
+      </thead>
+      <tbody id="resultBody">
+        <tr>
+          <td colspan="3">
+            <div class="empty-state">
+              <p>검색어를 입력하면<br/>가맹점 목록이 표시됩니다.</p>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  문의 : <strong>1661-9645</strong> 대전사랑카드 고객센터
+</footer>
+
+<script>
+  const MERCHANT_DATA = [
+  {
+    "name": "재하주유소",
+    "bizno": "00230",
+    "address": "대전 동구  동서대로1664 (성남동)",
+    "category": "주유소"
+  },
+  {
+    "name": "소태산주유소",
+    "bizno": "62984",
+    "address": "대전 대덕구  신탄진로163 (신대동)",
+    "category": "주유소"
+  },
+  {
+    "name": "성찬셀프주유소",
+    "bizno": "48668",
+    "address": "대전 대덕구  신탄진로764 (신탄진동)",
+    "category": "주유소"
+  },
+  {
+    "name": "대성주유소",
+    "bizno": "89466",
+    "address": "대전 유성구  아리랑로12 (원촌동)",
+    "category": "주유소"
+  },
+  {
+    "name": "대성주유소",
+    "bizno": "89466",
+    "address": "대전 유성구  아리랑로12 (원촌동)",
+    "category": "주유소"
+  },
+  {
+    "name": "트랜드&마케팅",
+    "bizno": "00100",
+    "address": "대전 서구  신갈마로186, 상가동 117호 (갈마동,갤러리휴리움)",
+    "category": "통신기기"
+  },
+  {
+    "name": "이마트24 self대전청년하우스점",
+    "bizno": "01072",
+    "address": "대전 유성구  엑스포로97번길103 (도룡동)",
+    "category": "편의점"
+  },
+  {
+    "name": "(주)에너넷",
+    "bizno": "01072",
+    "address": "대전 유성구  대덕대로582, 2층 201호 (도룡동,옥토빌딩)",
+    "category": "기타 수리.수선전문"
+  },
+  {
+    "name": "CNCITY에너지고객서비스센터북부사업소",
+    "bizno": "01072",
+    "address": "대전 유성구  테크노4로98-8, 2층 (관평동)",
+    "category": "기타 수리.수선전문"
+  },
+  {
+    "name": "(주)에너넷",
+    "bizno": "01072",
+    "address": "대전 동구  대동천좌안5길31, 1,2층 (소제동)",
+    "category": "일반음식점"
+  },
+  {
+    "name": "(주)에너넷",
+    "bizno": "01072",
+    "address": "대전 유성구  대덕대로582, 2층 201호 (도룡동,옥토빌딩)",
+    "category": "주차장.폐차장"
+  },
+  {
+    "name": "(주)에너넷",
+    "bizno": "01072",
+    "address": "대전 유성구  대덕대로582, 2층 201호 (도룡동,옥토빌딩)",
+    "category": "기타 수리.수선전문"
+  },
+  {
+    "name": "이마트24 selfCNCITY에너지점",
+    "bizno": "01072",
+    "address": "대전 중구  유등천동로762 (중촌동)",
+    "category": "편의점"
+  },
+  {
+    "name": "(주)에너넷",
+    "bizno": "01072",
+    "address": "대전 유성구  대덕대로582, 2층 201호 (도룡동,옥토빌딩)",
+    "category": "기타 수리.수선전문"
+  },
+  {
+    "name": "CNCITY 에너지 고객서비스센터 남부사업소",
+    "bizno": "01072",
+    "address": "대전 서구  정림로10, 3층 (정림동)",
+    "category": "기타 수리.수선전문"
+  },
+  {
+    "name": "(주)에너넷",
+    "bizno": "01072",
+    "address": "대전 유성구  대덕대로582, 2층 201호 (도룡동,옥토빌딩)",
+    "category": "기타 수리.수선전문"
+  },
+  {
+    "name": "(주)에너넷",
+    "bizno": "01072",
+    "address": "대전 유성구  대덕대로582, 2층 201호 (도룡동,옥토빌딩)",
+    "category": "기타 수리.수선전문"
+  },
+  {
+    "name": "(주)에너넷",
+    "bizno": "01072",
+    "address": "대전 유성구  대덕대로582, 2층 201호 (도룡동,옥토빌딩)",
+    "category": "기타 수리.수선전문"
+  },
+  {
+    "name": "세븐일레븐  대전바로세움점",
+    "bizno": "01278",
+    "address": "대전 유성구  계룡로142, 1층 111호 (봉명동,바로세움빌딩)",
+    "category": "편의점"
+  },
+  {
+    "name": "서대전IC충전소",
+    "bizno": "31704",
+    "address": "대전 유성구  진잠로9 (원내동)",
+    "category": "주유소 (LPG)"
+  },
+  {
+    "name": "원촌주유소",
+    "bizno": "72179",
+    "address": "대전 대덕구  아리랑로55 (읍내동)",
+    "category": "주유소"
+  },
+  {
+    "name": "용은주유소",
+    "bizno": "00340",
+    "address": "대전 대덕구  신탄진로559 (상서동)",
+    "category": "주유소"
+  },
+  {
+    "name": "으뜸회덕주유소",
+    "bizno": "43451",
+    "address": "대전 대덕구  신탄진로222 (와동)",
+    "category": "주유소"
+  },
+  {
+    "name": "일등주유소",
+    "bizno": "70912",
+    "address": "대전 대덕구  신탄진로636,(평촌동)",
+    "category": "주유소"
+  },
+  {
+    "name": "㈜헷세드 대전지점",
+    "bizno": "56009",
+    "address": "대전 서구  계백로1236, 1층 2층 (정림동)",
+    "category": "가구판매점"
+  },
+  {
+    "name": "(주)퍼스트오일 직영 도서관주유소",
+    "bizno": "00792",
+    "address": "대전 중구  보문산로353 (문화동)",
+    "category": "주유소"
+  },
+  {
+    "name": "(주)학하 목상셀프주유소",
+    "bizno": "00637",
+    "address": "대전 대덕구  대덕대로1500 (목상동)",
+    "category": "주유소"
+  },
+  {
+    "name": "중도가스(주) 서대전충전소",
+    "bizno": "02744",
+    "address": "대전 중구  오류로63 (오류동)",
+    "category": "주유소 (LPG)"
+  },
+  {
+    "name": "(주)에너비즈둔산주유소",
+    "bizno": "00997",
+    "address": "대전 서구  유등로667 (탄방동)",
+    "category": "주유소"
+  },
+  {
+    "name": "주식회사 상익유성주유소",
+    "bizno": "38502",
+    "address": "대전 유성구  현충원로342 (구암동)",
+    "category": "주유소"
+  },
+  {
+    "name": "대덕밸리LPG충전소",
+    "bizno": "18618",
+    "address": "대전 대덕구  신탄진로650 (평촌동)",
+    "category": "주유소 (LPG)"
+  },
+  {
+    "name": "더키친바이비아트",
+    "bizno": "62011",
+    "address": "대전 서구  복수동로73번길43 (복수동)",
+    "category": "가구판매점"
+  },
+  {
+    "name": "대전북부새마을금고주유소",
+    "bizno": "15989",
+    "address": "대전 대덕구  신탄진로792 (신탄진동)",
+    "category": "주유소"
+  },
+  {
+    "name": "중도가스(주) 대전충전소",
+    "bizno": "02320",
+    "address": "대전 동구  대전로295 (대성동)",
+    "category": "주유소 (LPG)"
+  },
+  {
+    "name": "(주)화신상사",
+    "bizno": "45181",
+    "address": "대전 서구  벌곡로1294 (가수원동)",
+    "category": "기타 연료판매"
+  },
+  {
+    "name": "(주)에스에이치에너지세종주",
+    "bizno": "46592",
+    "address": "대전 대덕구  대덕대로1494,(목상동)",
+    "category": "주유소"
+  },
+  {
+    "name": "주식회사연정(농수산주유소)",
+    "bizno": "25424",
+    "address": "대전 대덕구  한밭대로1014 (오정동)",
+    "category": "주유소"
+  },
+  {
+    "name": "구도일주유소 스마일",
+    "bizno": "54835",
+    "address": "대전 대덕구  신탄진로622 (상서동)",
+    "category": "주유소"
+  },
+  {
+    "name": "(주)대전개인택시 동대전충전소",
+    "bizno": "01547",
+    "address": "대전 대덕구  대전로1108 (오정동)",
+    "category": "주유소 (LPG)"
+  },
+  {
+    "name": "천지인주유소",
+    "bizno": "40118",
+    "address": "대전 중구  대종로44 (옥계동)",
+    "category": "주유소"
+  },
+  {
+    "name": "(주)대한상사",
+    "bizno": "12723",
+    "address": "대전 대덕구  산업단지로97 (신일동)",
+    "category": "기타 연료판매"
+  },
+  {
+    "name": "(주)하늘셀프주유소",
+    "bizno": "01531",
+    "address": "대전 동구  대전로541 (천동)",
+    "category": "주유소"
+  },
+  {
+    "name": "서남부주유소",
+    "bizno": "98005",
+    "address": "대전 유성구  유성대로40 (원내동)",
+    "category": "주유소"
+  },
+  {
+    "name": "(주)에너비즈 명품주유소",
+    "bizno": "01066",
+    "address": "대전 서구  배재로218 (도마동)",
+    "category": "주유소"
+  },
+  {
+    "name": "주식회사연정에스에스주유소",
+    "bizno": "41903",
+    "address": "대전 대덕구  한밭대로1020 (오정동)",
+    "category": "주유소"
+  },
+  {
+    "name": "(주)대전개인택시충전소월평점",
+    "bizno": "52379",
+    "address": "대전 서구  월드컵대로484번길82-59 (월평동)",
+    "category": "주유소 (LPG)"
+  },
+  {
+    "name": "(주)학하삼성셀프주유소",
+    "bizno": "02643",
+    "address": "대전 동구  대전로908 (삼성동)",
+    "category": "주유소"
+  },
+  {
+    "name": "신탄진정우마트(주)",
+    "bizno": "02144",
+    "address": "대전 대덕구  대청로42 (신탄진동)",
+    "category": "슈퍼마켓.마트"
+  },
+  {
+    "name": "주홍셀프",
+    "bizno": "01045",
+    "address": "대전 서구  도산로475 (탄방동)",
+    "category": "주유소"
+  },
+  {
+    "name": "갈마주유소",
+    "bizno": "79028",
+    "address": "대전 서구  신갈마로130 (갈마동)",
+    "category": "주유소"
+  },
+  {
+    "name": "(주)에너비즈삼성주유소",
+    "bizno": "00541",
+    "address": "대전 중구  계룡로778 (오류동)",
+    "category": "주유소"
+  },
+  {
+    "name": "SK자운셀프주유소",
+    "bizno": "00887",
+    "address": "대전 유성구  자운로157번길122 (신봉동)",
+    "category": "주유소"
+  },
+  {
+    "name": "(주)퍼스트오일(현대)",
+    "bizno": "44209",
+    "address": "대전 유성구  현충원로213,(갑동)",
+    "category": "주유소"
+  },
+  {
+    "name": "일점영안과의원",
+    "bizno": "35368",
+    "address": "대전 중구  계룡로935, 1~3층 (대사동)",
+    "category": "안과"
+  },
+  {
+    "name": "(주)에스엘 성림주유소",
+    "bizno": "02328",
+    "address": "대전 유성구  유성대로752번길2 (장대동)",
+    "category": "주유소"
+  },
+  {
+    "name": "(재)아름다운가게대전지족점",
+    "bizno": "15859",
+    "address": "대전 유성구  지족로349번길40-18, 1층 (지족동)",
+    "category": "중고품 판매점"
+  },
+  {
+    "name": "(주)대전개인택시충전소",
+    "bizno": "36469",
+    "address": "대전 중구  대둔산로130 (안영동)",
+    "category": "주유소 (LPG)"
+  },
+  {
+    "name": "알파앤에너지(주)대화LPG충전소",
+    "bizno": "01012",
+    "address": "대전 대덕구  대전로1238 (대화동,,대화충전소)",
+    "category": "주유소 (LPG)"
+  },
+  {
+    "name": "청춘병원",
+    "bizno": "01068",
+    "address": "대전 중구  대종로608 (선화동)",
+    "category": "정형외과"
+  },
+  {
+    "name": "(주)학하 학하셀프주유소",
+    "bizno": "00834",
+    "address": "대전 유성구  학하로189 (복용동)",
+    "category": "주유소"
+  },
+  {
+    "name": "신탄진농협 주유소",
+    "bizno": "15543",
+    "address": "대전 대덕구  덕암로164 (평촌동)",
+    "category": "주유소"
+  },
+  {
+    "name": "의료법인규웅의료재단",
+    "bizno": "04846",
+    "address": "대전 서구  계룡로678 (용문동)",
+    "category": "일반병원"
+  },
+  {
+    "name": "의료법인 규웅의료재단",
+    "bizno": "04846",
+    "address": "대전 서구  계백로1322 (정림동)",
+    "category": "종합병원"
+  },
+  {
+    "name": "(주)태원시스템",
+    "bizno": "61012",
+    "address": "대전 서구  둔산남로209, 1층 (둔산동)",
+    "category": "가전제품"
+  },
+  {
+    "name": "(주)비인베스트먼트",
+    "bizno": "01547",
+    "address": "대전 서구  대덕대로234번길21 (둔산동)",
+    "category": "호텔 (특급외)"
+  },
+  {
+    "name": "빛나는자동차공업사(주)",
+    "bizno": "74206",
+    "address": "대전 서구  도산로365 (용문동)",
+    "category": "자동차정비"
+  },
+  {
+    "name": "법무법인 유앤아이",
+    "bizno": "47645",
+    "address": "대전 서구  둔산중로74, 3층 (둔산동,인곡타워)",
+    "category": "법무 전문서비스"
+  },
+  {
+    "name": "(주)인아트에스앤디",
+    "bizno": "05306",
+    "address": "대전 유성구  죽동로89 (죽동)",
+    "category": "기타 건축자재"
+  },
+  {
+    "name": "(주)찬장 반석지점",
+    "bizno": "63332",
+    "address": "대전 유성구  지족로374, 비동 1층 107-1호, 108호 (지족동)",
+    "category": "기타 식음료품"
+  },
+  {
+    "name": "새길약국",
+    "bizno": "81850",
+    "address": "대전 중구  목중로31-1 (목동)",
+    "category": "약국"
+  },
+  {
+    "name": "성모플러스 연합의원",
+    "bizno": "01726",
+    "address": "대전 동구  동구청로89-2, 8-10층 (가오동,제이타워)",
+    "category": "내과"
+  },
+  {
+    "name": "성모플러스연합의원",
+    "bizno": "01726",
+    "address": "대전 동구  동구청로89-2, 8-10층 (가오동,제이타워)",
+    "category": "내과"
+  },
+  {
+    "name": "대성FOOD육류도매센타",
+    "bizno": "00839",
+    "address": "대전 중구  보문산로101, 101호 202호 (산성동)",
+    "category": "축산물,정육점"
+  },
+  {
+    "name": "김밥짱",
+    "bizno": "18653",
+    "address": "대전 중구  보문산로40, 1층 (산성동)",
+    "category": "일반음식점"
+  },
+  {
+    "name": "중앙산업가스주식회사",
+    "bizno": "00192",
+    "address": "대전 대덕구  대전로1331 (읍내동)",
+    "category": "기타 연료판매"
+  },
+  {
+    "name": "동키치킨호프",
+    "bizno": "01284",
+    "address": "대전 중구  보문산로141번길11, 103,104호 (산성동,공원아파트)",
+    "category": "치킨전문점"
+  },
+  {
+    "name": "천년",
+    "bizno": "11736",
+    "address": "대전 대덕구  오정로77번길47, 2층 (오정동)",
+    "category": "기타 식음료품"
+  },
+  {
+    "name": "대한민국전몰군경유족회",
+    "bizno": "12717",
+    "address": "대전 유성구 갑동308-39",
+    "category": "기타 종합소매점"
+  },
+  {
+    "name": "(주)신성미트",
+    "bizno": "16925",
+    "address": "대전 대덕구  대화로139번길40 (대화동)",
+    "category": "축산물,정육점"
+  },
+  {
+    "name": "테크노독서실",
+    "bizno": "01070",
+    "address": "대전 유성구  관평2로32, 5층 (관평동)",
+    "category": "기타 교육.교습.학원"
+  },
+  {
+    "name": "을지소아청소년과",
+    "bizno": "42003",
+    "address": "대전 중구  목중로50, 507호 (중촌동,중촌동제일프라자)",
+    "category": "소아과"
+  },
+  {
+    "name": "카페초이스",
+    "bizno": "00235",
+    "address": "대전 대덕구  대청로502 (미호동)",
+    "category": "서양식전문점"
+  },
+  {
+    "name": "비지푸드",
+    "bizno": "40544",
+    "address": "대전 대덕구  평촌2길2, 1층 (평촌동)",
+    "category": "일반음식점"
+  },
+  {
+    "name": "워낭명가",
+    "bizno": "01756",
+    "address": "대전 서구  둔산서로41, , 1,2층 (둔산동)",
+    "category": "일반음식점"
+  },
+  {
+    "name": "(주)유성하나로주유소",
+    "bizno": "02518",
+    "address": "대전 유성구  한밭대로295 (장대동)",
+    "category": "주유소"
+  },
+  {
+    "name": "(주)찬장도안1점",
+    "bizno": "01898",
+    "address": "대전 서구  계백로1145, 106호 (도안동,좋은빌딩)",
+    "category": "기타 식음료품"
+  },
+  {
+    "name": "백년손님",
+    "bizno": "00965",
+    "address": "대전 유성구  문화원로6번길35 (장대동)",
+    "category": "일반음식점"
+  },
+  {
+    "name": "푸른의원",
+    "bizno": "21437",
+    "address": "대전 중구  천근로40, 2, 3층 (문화동)",
+    "category": "외과"
+  },
+  {
+    "name": "스시정수",
+    "bizno": "26999",
+    "address": "대전 유성구  상대동로2번길67-10, 지상1층. (상대동)",
+    "category": "일식전문점"
+  },
+  {
+    "name": "엔젤스코인노래연습장 가수원점",
+    "bizno": "15779",
+    "address": "대전 서구  도안동로11번길32, 203호 (가수원동,금성빌딩)",
+    "category": "노래방"
+  },
+  {
+    "name": "(주)현진물산",
+    "bizno": "04632",
+    "address": "대전 서구  정림로78-6,(정림동)",
+    "category": "차량부품.용품"
+  },
+  {
+    "name": "애니손꼼지락",
+    "bizno": "00181",
+    "address": "대전 유성구  은구비로36, 2층 215-B호 (지족동,월드코아)",
+    "category": "기타 서비스"
+  },
+  {
+    "name": "둔산 행복한 약국",
+    "bizno": "49324",
+    "address": "대전 서구  대덕대로238 (둔산동)",
+    "category": "약국"
+  },
+  {
+    "name": "(주)팜에드",
+    "bizno": "01203",
+    "address": "대전 유성구  원신흥로55번길46-14, 101호 (원신흥동)",
+    "category": "의약품판매"
+  },
+  {
+    "name": "(주)탄방주유소",
+    "bizno": "01742",
+    "address": "대전 서구  유등로659 (탄방동)",
+    "category": "주유소"
+  },
+  {
+    "name": "나래온누리약국",
+    "bizno": "33542",
+    "address": "대전 중구  대종로468 (대흥동)",
+    "category": "약국"
+  },
+  {
+    "name": "나래온누리약국",
+    "bizno": "33542",
+    "address": "대전 중구  대종로468 (대흥동)",
+    "category": "약국"
+  },
+  {
+    "name": "크린토피아대전도안12단지점",
+    "bizno": "22047",
+    "address": "대전 유성구  원신흥남로12번길41-6 (원신흥동)",
+    "category": "세탁업"
+  },
+  {
+    "name": "(주)혜천셀프주유소",
+    "bizno": "01934",
+    "address": "대전 서구  혜천로28 (정림동)",
+    "category": "주유소"
+  },
+  {
+    "name": "㈜인선 괴정 셀프주유소",
+    "bizno": "01440",
+    "address": "대전 동구  계족로305 (성남동)",
+    "category": "주유소"
+  },
+  {
+    "name": "(주)대전문구몰",
+    "bizno": "00144",
+    "address": "대전 중구  동서대로1441 (중촌동)",
+    "category": "문구,사무용품"
+  },
+  {
+    "name": "중도매인 23번",
+    "bizno": "64950",
+    "address": "대전 대덕구 오정동705",
+    "category": "농산물,청과물"
+  },
+  {
+    "name": "계림주유소",
+    "bizno": "00114",
+    "address": "대전 유성구  현충원로201 (갑동)",
+    "category": "주유소"
+  },
+  {
+    "name": "(주)다성하이테크",
+    "bizno": "39714",
+    "address": "대전 유성구  테크노2로80-22,(관평동)",
+    "category": "기계.장비(기타)"
+  },
+  {
+    "name": "덕꾼 오리  카페 대전점",
+    "bizno": "01131",
+    "address": "대전 서구  갈마로69번길6, 1층 (갈마동)",
+    "category": "일반음식점"
+  },
+  {
+    "name": "세븐일레븐대전법동유원점",
+    "bizno": "00392",
+    "address": "대전 대덕구  계족로663번길22, 1층 (법동)",
+    "category": "편의점"
+  },
+  {
+    "name": "(주)백제허브",
+    "bizno": "36601",
+    "address": "대전 동구  중앙로203번길18,(중동)",
+    "category": "한약방"
+  },
+  {
+    "name": "코끼리호박고지",
+    "bizno": "00301",
+    "address": "대전 중구  대전천서로293-1 (문창동)",
+    "category": "일반음식점"
+  },
+  {
+    "name": "사암당한의원",
+    "bizno": "00045",
+    "address": "대전 서구  계룡로637, 1층 (탄방동)",
+    "category": "한의원"
+  },
+  {
+    "name": "중도매인 91번",
+    "bizno": "37677",
+    "address": "대전 유성구 노은동566",
+    "category": "농산물,청과물"
+  },
+  {
+    "name": "바비큐 치킨 앤 비어 식당",
+    "bizno": "15367",
+    "address": "대전 대덕구  신탄진동로7번길78 (신탄진동)",
+    "category": "일반음식점"
+  },
+  {
+    "name": "코다차야 대전둔산점",
+    "bizno": "73216",
+    "address": "대전 서구  대덕대로185번길53, 2층 (둔산동)",
+    "category": "일반음식점"
+  },
+  {
+    "name": "BBQ유성상대점",
+    "bizno": "12966",
+    "address": "대전 유성구  월드컵대로308번길13-1, 1층 101호 (상대동,지상)",
+    "category": "치킨전문점"
+  },
+  {
+    "name": "(주)중앙그린에너지2호점",
+    "bizno": "00932",
+    "address": "대전 대덕구  신탄진로485 (상서동,(주)서성LPG충전소)",
+    "category": "주유소 (LPG)"
+  },
+  {
+    "name": "(주)우성어패럴",
+    "bizno": "33760",
+    "address": "대전 동구  계족로438번길7, 2,3,4층 (용전동)",
+    "category": "의류관련(기타)"
+  },
+  {
+    "name": "노은정형외과의원",
+    "bizno": "90239",
+    "address": "대전 유성구  노은로170, 401호~406호 (지족동)",
+    "category": "정형외과"
+  },
+  {
+    "name": "한밭대로주유소",
+    "bizno": "65942",
+    "address": "대전 유성구  한밭대로305 (장대동)",
+    "category": "주유소"
+  },
+  {
+    "name": "한밭대로주유소",
+    "bizno": "65942",
+    "address": "대전 유성구 장대동38-1",
+    "category": "주유소"
+  },
+  {
+    "name": "구봉석유",
+    "bizno": "62248",
+    "address": "대전 서구  갈마로85번길35 (갈마동)",
+    "category": "기타 연료판매"
+  },
+  {
+    "name": "다산피씨씨(주)",
+    "bizno": "00759",
+    "address": "대전 유성구  계룡로126, 7층,8층,9층 (봉명동,리움메디)",
+    "category": "산후조리원"
+  },
+  {
+    "name": "인생극장",
+    "bizno": "30528",
+    "address": "대전 유성구  은구비서로23번길26 (지족동)",
+    "category": "일반음식점"
+  },
+  {
+    "name": "흰둥아놀자",
+    "bizno": "34844",
+    "address": "대전 유성구  계룡로26번길68 (구암동)",
+    "category": "애완동물,용품"
+  },
+  {
+    "name": "(주)대전복센타",
+    "bizno": "95546",
+    "address": "대전 대덕구  대전로1076번길14 (오정동)",
+    "category": "수산물,건어물"
+  },
+  {
+    "name": "대전엑스폰모바일",
+    "bizno": "01189",
+    "address": "대전 유성구  계룡로52번길11, 1층 102호 (봉명동,유성세움펠리피아주상복합아파트)",
+    "category": "통신기기"
+  },
+  {
+    "name": "오늘의맛있는정식",
+    "bizno": "00497",
+    "address": "대전 서구  도산로393번길26, 1층 (탄방동)",
+    "category": "일반음식점"
+  },
+  {
+    "name": "유성IC충전소",
+    "bizno": "18238",
+    "address": "대전 유성구  현충원로509 (장대동)",
+    "category": "주유소 (LPG)"
+  },
+  {
+    "name": "갑천(상)LPG충전소",
+    "bizno": "82130",
+    "address": "대전 대덕구 신대동426,427-1,427-5",
+    "category": "주유소 (LPG)"
+  },
+  {
+    "name": "GS25G갑천주유소점",
+    "bizno": "82130",
+    "address": "대전 대덕구 신대동426번지",
+    "category": "편의점"
+  },
+  {
+    "name": "농민순대",
+    "bizno": "81081",
+    "address": "대전 중구  대전천서로345 (문창동)",
+    "category": "일반음식점"
+  },
+  {
+    "name": "농민순대",
+    "bizno": "81081",
+    "address": "대전 중구  대전천서로345 (문창동)",
+    "category": "일반음식점"
+  },
+  {
+    "name": "포인트",
+    "bizno": "52862",
+    "address": "대전 동구 중동 구지하상가317 중앙로지하상가 나-34,35",
+    "category": "일반의류"
+  },
+  {
+    "name": "(주)홍커뮤니케이션즈",
+    "bizno": "70579",
+    "address": "대전 유성구  가정로310-14, 1층 (도룡동)",
+    "category": "판촉물.인쇄.복사"
+  },
+  {
+    "name": "코너스톤에이치",
+    "bizno": "70579",
+    "address": "대전 유성구  가정로310-14, 1층 지상1층 (도룡동)",
+    "category": "커피전문점"
+  },
+  {
+    "name": "농협 중도매인 13번",
+    "bizno": "71825",
+    "address": "대전 대덕구 오정동705 농협청과조합",
+    "category": "농산물,청과물"
+  },
+  {
+    "name": "경아정다함돈가스",
+    "bizno": "01713",
+    "address": "대전 서구  관저동로72, 101호 (관저동,크로바타워)",
+    "category": "일반음식점"
+  },
+  {
+    "name": "(주)한밭가스",
+    "bizno": "78057",
+    "address": "대전 중구  단재로387-6 (어남동)",
+    "category": "기타 연료판매"
+  },
+  {
+    "name": "코다차야대전대흥점",
+    "bizno": "01768",
+    "address": "대전 중구  중앙로122번길38, 2층 (대흥동)",
+    "category": "일반음식점"
+  },
+  {
+    "name": "화암동셀프주유소",
+    "bizno": "00096",
+    "address": "대전 유성구  대덕대로804 (화암동)",
+    "category": "주유소"
+  },
+  {
+    "name": "(주)번영렌트카",
+    "bizno": "72853",
+    "address": "대전 유성구  진잠로139번길18, 2층 (교촌동)",
+    "category": "차량임대 (렌터카)"
+  },
+  {
+    "name": "참다남병원",
+    "bizno": "01579",
+    "address": "대전 중구  보문로254 (대흥동)",
+    "category": "신경정신과"
+  },
+  {
+    "name": "참다남병원",
+    "bizno": "01579",
+    "address": "대전 중구  보문로254 (대흥동)",
+    "category": "신경정신과"
+  },
+  {
+    "name": "별빛싸롱",
+    "bizno": "00222",
+    "address": "대전 동구  백룡로6번길101, 1층 102호 (대동)",
+    "category": "일반음식점"
+  },
+  {
+    "name": "한남대학교",
+    "bizno": "00490",
+    "address": "대전 대덕구  한남로70 (오정동)",
+    "category": "서적"
+  },
+  {
+    "name": "한남대학교",
+    "bizno": "00490",
+    "address": "대전 대덕구  한남로70 (오정동)",
+    "category": "서적"
+  },
+  {
+    "name": "스타트업에이치투한남대학교",
+    "bizno": "00490",
+    "address": "대전 대덕구  한남로70, 법과대학 11동 ((1층)  (오정동,(한남대학교))",
+    "category": "커피전문점"
+  },
+  {
+    "name": "한남대학교(카페스아다)",
+    "bizno": "00490",
+    "address": "대전 대덕구  한남로70, 법과대학 11동 1층 (오정동,한남대학교)",
+    "category": "커피전문점"
+  },
+  {
+    "name": "한남대학교(아마서적)",
+    "bizno": "00490",
+    "address": "대전 대덕구  한남로70 (오정동)",
+    "category": "서적"
+  },
+  {
+    "name": "한남대학교",
+    "bizno": "00490",
+    "address": "대전 대덕구  한남로70 (오정동,평생교육원)",
+    "category": "기타 교육.교습.학원"
+  },
+  {
+    "name": "한남대학교",
+    "bizno": "00490",
+    "address": "대전 대덕구  한남로70 (오정동)",
+    "category": "기타 서비스"
+  },
+  {
+    "name": "중도매인 107번",
+    "bizno": "25131",
+    "address": "대전 대덕구 오정동705",
+    "category": "식음료(기타)"
+  },
+  {
+    "name": "돈방제주맛돼지",
+    "bizno": "24431",
+    "address": "대전 서구  도마로19 (도마동)",
+    "category": "일반음식점"
+  },
+  {
+    "name": "예뿜",
+    "bizno": "00888",
+    "address": "대전 대덕구  중리남로8번길127, 1층 (중리동)",
+    "category": "피부.체형미 관리"
+  },
+  {
+    "name": "남대전IC LPG충전소",
+    "bizno": "98653",
+    "address": "대전 동구  대전로242 (대성동)",
+    "category": "주유소 (LPG)"
+  },
+  {
+    "name": "설맥",
+    "bizno": "01065",
+    "address": "대전 중구  계백로1565번길20, 2층 (유천동,성산빌딩)",
+    "category": "일반주점"
+  },
+  {
+    "name": "현대신승(주)",
+    "bizno": "00318",
+    "address": "대전 대덕구  대전로1182 (오정동)",
+    "category": "차량부품.용품"
+  },
+  {
+    "name": "대전청과177번",
+    "bizno": "37943",
+    "address": "대전 대덕구 오정동705",
+    "category": "농산물,청과물"
+  },
+  {
+    "name": "더리스(The Lee's)장식철물",
+    "bizno": "00877",
+    "address": "대전 대덕구  오정로56 (오정동)",
+    "category": "기타 건축자재"
+  },
+  {
+    "name": "호원주유소",
+    "bizno": "71965",
+    "address": "대전 동구  한밭대로1315 (용전동)",
+    "category": "주유소"
+  },
+  {
+    "name": "푸른석유",
+    "bizno": "43876",
+    "address": "대전 동구  정보길75 (소제동)",
+    "category": "기타 연료판매"
+  },
+  {
+    "name": "그린주유소(주)",
+    "bizno": "01224",
+    "address": "대전 서구  동서대로953 (내동)",
+    "category": "주유소"
+  },
+  {
+    "name": "(주)월드스포츠컨설팅",
+    "bizno": "43673",
+    "address": "대전 유성구  월드컵대로32,(노은동)",
+    "category": "기타 취미.레저.스포츠"
+  },
+  {
+    "name": "이런고기",
+    "bizno": "00683",
+    "address": "대전 서구  계룡로562번길67, 102호 (괴정동)",
+    "category": "일반음식점"
+  },
+  {
+    "name": "젬스톤 대전점",
+    "bizno": "01914",
+    "address": "대전 중구  중앙로149, 2층 201호 202호 (은행동)",
+    "category": "커피전문점"
+  },
+  {
+    "name": "메가테크(주)",
+    "bizno": "38608",
+    "address": "대전 동구  옛신탄진로55번길8 (홍도동)",
+    "category": "기타"
+  },
+  {
+    "name": "(주)세진팜",
+    "bizno": "01080",
+    "address": "대전 동구  현암로44, 4층 402호 (삼성동)",
+    "category": "의약품판매"
+  },
+  {
+    "name": "(주)중촌주유소",
+    "bizno": "01907",
+    "address": "대전 중구  동서대로1434 (선화동)",
+    "category": "주유소"
+  },
+  {
+    "name": "조은 정형외과",
+    "bizno": "94442",
+    "address": "대전 대덕구  계족산로2 (중리동)",
+    "category": "정형외과"
+  },
+  {
+    "name": "수통골감나무집",
+    "bizno": "00978",
+    "address": "대전 유성구  수통골로69, 1,2,3층 (덕명동)",
+    "category": "일반음식점"
+  },
+  {
+    "name": "대명가스충전소",
+    "bizno": "00402",
+    "address": "대전 중구  오류로95 (오류동)",
+    "category": "주유소 (LPG)"
+  },
+  {
+    "name": "갤러리성모정형외과",
+    "bizno": "61636",
+    "address": "대전 서구  대덕대로203, 9층 (둔산동)",
+    "category": "정형외과"
+  },
+  {
+    "name": "반석위치과",
+    "bizno": "01272",
+    "address": "대전 유성구  북유성대로303, 2층 (반석동)",
+    "category": "치과"
+  },
+  {
+    "name": "에스케이(SK)대동주유소",
+    "bizno": "96994",
+    "address": "대전 동구  계족로140번길73 (용운동)",
+    "category": "주유소"
+  },
+  {
+    "name": "도야족발",
+    "bizno": "13744",
+    "address": "대전 서구  대덕대로161번길23, 1층 (갈마동)",
+    "category": "일반음식점"
+  },
+  {
+    "name": "대전365센텀치과의원",
+    "bizno": "00190",
+    "address": "대전 서구  한밭대로817, 2층 209~210호 (둔산동,이랜드 PEER 둔산)",
+    "category": "치과"
+  },
+  {
+    "name": "타파웨어탑월드",
+    "bizno": "17854",
+    "address": "대전 서구  계룡로509번길41, 3층 (탄방동)",
+    "category": "기타 가정.주방용품"
+  },
+  {
+    "name": "(주)이선",
+    "bizno": "01049",
+    "address": "대전 중구  대둔산로359, 1층 (사정동)",
+    "category": "주유소"
+  },
+  {
+    "name": "유성논뚜렁밭뚜렁전집",
+    "bizno": "01774",
+    "address": "대전 유성구  온천동로65번길39, 107호 (봉명동,노블레스투)",
+    "category": "일반음식점"
+  },
+  {
+    "name": "케어필라테스",
+    "bizno": "00242",
+    "address": "대전 유성구  테크노4로98-4, 3층 (관평동)",
+    "category": "기타 취미.레저.스포츠"
+  },
+  {
+    "name": "튼튼약국",
+    "bizno": "00862",
+    "address": "대전 동구  계족로516, 1층 (용전동)",
+    "category": "약국"
+  },
+  {
+    "name": "보명사약국",
+    "bizno": "01400",
+    "address": "대전 동구  대전로782-1, 1층 (원동)",
+    "category": "약국"
+  },
+  {
+    "name": "바루다치과의원",
+    "bizno": "00982",
+    "address": "대전 서구  둔산남로7, 2층 (둔산동)",
+    "category": "치과"
+  },
+  {
+    "name": "대광주유소",
+    "bizno": "08744",
+    "address": "대전 유성구  금남구즉로1355 (봉산동)",
+    "category": "주유소"
+  },
+  {
+    "name": "한가족식당(주)미드림",
+    "bizno": "00820",
+    "address": "대전 유성구  온천로107번길34, 지하1층 (봉명동,유성 한가족요양병원)",
+    "category": "일반음식점"
+  },
+  {
+    "name": "(주)선인에너지쌍용주유소",
+    "bizno": "00234",
+    "address": "대전 대덕구  신탄진로83 (연축동)",
+    "category": "주유소"
+  },
+  {
+    "name": "라자로주유소",
+    "bizno": "93321",
+    "address": "대전 대덕구  대전로1390 (읍내동)",
+    "category": "주유소"
+  },
+  {
+    "name": "(주)갑천에너지갑천주유소",
+    "bizno": "04342",
+    "address": "대전 대덕구  아리랑로55번길189 (신대동)",
+    "category": "주유소"
+  },
+  {
+    "name": "영진식품",
+    "bizno": "49067",
+    "address": "대전 중구  문창로14-20,(문창동)",
+    "category": "기타 식음료품"
+  },
+  {
+    "name": "갈비김치찌개",
+    "bizno": "92690",
+    "address": "대전 유성구  노은서로142번길72 (지족동)",
+    "category": "일반음식점"
+  },
+  {
+    "name": "권인순갈비김치찌개",
+    "bizno": "92690",
+    "address": "대전 유성구  노은서로76번길75-5, 1-2층 (노은동)",
+    "category": "일반음식점"
+  },
+  {
+    "name": "별리달리",
+    "bizno": "00512",
+    "address": "대전 유성구  대학로99, 충남대학교 제1학생회관동 지상1층 113호, (궁동)",
+    "category": "일반음식점"
+  },
+  {
+    "name": "세무법인큐택스둔산현대점",
+    "bizno": "53062",
+    "address": "대전 서구  둔산로133, 206호 (둔산동,현대아이텔)",
+    "category": "세무 전문서비스"
+  },
+  {
+    "name": "중도매인81번",
+    "bizno": "37643",
+    "address": "대전 유성구  노은동로33 (노은동)",
+    "category": "농산물,청과물"
+  },
+  {
+    "name": "(주)바이크마트",
+    "bizno": "56028",
+    "address": "대전 유성구  유성대로719번길1, 102호 (장대동)",
+    "category": "자전거"
+  },
+  {
+    "name": "(주)연우식품",
+    "bizno": "01201",
+    "address": "대전 대덕구  한남로102번길23 (오정동)",
+    "category": "기타 식음료품"
+  },
+  {
+    "name": "화이트미용실",
+    "bizno": "26426",
+    "address": "대전 서구  관저북로18, 2층 204호 (관저동)",
+    "category": "미용실(두발전문)"
+  },
+  {
+    "name": "구도일태전주유소",
+    "bizno": "07159",
+    "address": "대전 유성구  엑스포로259, 1층 (원촌동,레인보우주유소 유성점)",
+    "category": "주유소"
+  },
+  {
+    "name": "채움",
+    "bizno": "63953",
+    "address": "대전 서구  둔산중로19, 1층 A 160호 (탄방동,샤크존)",
+    "category": "화장품"
+  },
+  {
+    "name": "안영셀프주유소",
+    "bizno": "48477",
+    "address": "대전 중구  대둔산로241 (안영동)",
+    "category": "주유소"
+  },
+  {
+    "name": "(주)선일장대주유소",
+    "bizno": "52992",
+    "address": "대전 유성구  유성대로768 (장대동)",
+    "category": "주유소"
+  },
+  {
+    "name": "(주)메이저플러스",
+    "bizno": "00489",
+    "address": "대전 대덕구  동서대로1787 (송촌동)",
+    "category": "주유소"
+  },
+  {
+    "name": "관저주유소",
+    "bizno": "63606",
+    "address": "대전 유성구  계백로975 (원내동)",
+    "category": "주유소"
+  },
+  {
+    "name": "싱싱튼튼의원",
+    "bizno": "01389",
+    "address": "대전 서구  정림로56-10, 2,3층 (정림동)",
+    "category": "정형외과"
+  },
+  {
+    "name": "서울본족발",
+    "bizno": "30227",
+    "address": "대전 대덕구  한밭대로991, 1층 (오정동)",
+    "category": "일반음식점"
+  },
+  {
+    "name": "미샤",
+    "bizno": "00017",
+    "address": "대전 서구  도산로62, 1층 (도마동)",
+    "category": "화장품"
+  },
+  {
+    "name": "(주)해피타임",
+    "bizno": "57366",
+    "address": "대전 유성구  갑동로71-10 (갑동)",
+    "category": "컴퓨터 및 소프트웨어"
+  },
+  {
+    "name": "신탄진충전소",
+    "bizno": "00478",
+    "address": "대전 대덕구  신탄진로520 (상서동)",
+    "category": "주유소 (LPG)"
+  },
+  {
+    "name": "컬처푸드시스템2호점",
+    "bizno": "38351",
+    "address": "대전 동구  대학로62, 4층 (용운동,혜화문화관)",
+    "category": "기타 음식점"
+  },
+  {
+    "name": "공단주유소",
+    "bizno": "00048",
+    "address": "대전 대덕구  대전로1285,GS칼텍스주유소(대화동)",
+    "category": "주유소"
+  },
+  {
+    "name": "앰푸드",
+    "bizno": "01533",
+    "address": "대전 동구  백룡로5번길139, 1층 (자양동)",
+    "category": "축산물,정육점"
+  },
+  {
+    "name": "소망정신건강의학과의원",
+    "bizno": "29488",
+    "address": "대전 중구  중앙로137번길36 (선화동)",
+    "category": "신경정신과"
+  },
+  {
+    "name": "대패장사",
+    "bizno": "01069",
+    "address": "대전 서구  관저로142, 2층 209호 (관저동,마치5)",
+    "category": "일반음식점"
+  },
+  {
+    "name": "(주)지에스씨푸드 대전고등검찰청",
+    "bizno": "01884",
+    "address": "대전 서구  둔산중로78번길15, 1층 (둔산동,대전지방검찰청)",
+    "category": "기타 음식점"
+  },
+  {
+    "name": "대전광역시 동구청",
+    "bizno": "01443",
+    "address": "대전 동구  동구청로147 (가오동)",
+    "category": "기타 취미.레저.스포츠"
+  },
+  {
+    "name": "성남꽃도매",
+    "bizno": "43855",
+    "address": "대전 서구  둔산북로22, 상가 지하 147호 (둔산동,둔산라이프종합상가)",
+    "category": "화원.화초"
+  },
+  {
+    "name": "선화동매운실비김치(주)",
+    "bizno": "02481",
+    "address": "대전 중구  유등천동로234 (산성동)",
+    "category": "식음료(기타)"
+  },
+  {
+    "name": "에이트",
+    "bizno": "02577",
+    "address": "대전 유성구  한밭대로458, 지상1~5층 (궁동)",
+    "category": "일반음식점"
+  },
+  {
+    "name": "현대보닥필름",
+    "bizno": "49027",
+    "address": "대전 대덕구  오정로31 (오정동)",
+    "category": "기타 건축자재"
+  },
+  {
+    "name": "(주)다인엠앤티",
+    "bizno": "05649",
+    "address": "대전 대덕구  오정로78번길115, 3층 (오정동)",
+    "category": "기타 상품 판매점"
+  },
+  {
+    "name": "TNF 대전은행점",
+    "bizno": "02170",
+    "address": "대전 중구  중앙로170 (은행동)",
+    "category": "종합 스포츠용품점"
+  },
+  {
+    "name": "춘천명동1번지 닭갈비",
+    "bizno": "02793",
+    "address": "대전 유성구  진잠로149번길7, 1층 (교촌동)",
+    "category": "일반음식점"
+  },
+  {
+    "name": "캘리포니아 카이스트점",
+    "bizno": "30576",
+    "address": "대전 유성구  대학로291 (구성동)",
+    "category": "제과.제빵"
+  },
+  {
+    "name": "미헤어",
+    "bizno": "81958",
+    "address": "대전 대덕구  신탄진로810번길105, 1층 (신탄진동)",
+    "category": "미용실(두발전문)"
+  },
+  {
+    "name": "장날1987 대전본점",
+    "bizno": "01318",
+    "address": "대전 서구  대덕대로175번길30, 1층 104호 (둔산동)",
+    "category": "일반음식점"
+  },
+  {
+    "name": "광성농장대전계란",
+    "bizno": "16075",
+    "address": "대전 대덕구  한밭대로989번길32 (오정동)",
+    "category": "축산물,정육점"
+  },
+  {
+    "name": "동건셀프주유소",
+    "bizno": "01607",
+    "address": "대전 중구  문화로97 (유천동)",
+    "category": "주유소"
+  },
+  {
+    "name": "맘모스주유소",
+    "bizno": "01201",
+    "address": "대전 대덕구  동서대로1756 (비래동)",
+    "category": "주유소"
+  },
+  {
+    "name": "카페보스(대전 송촌점)",
+    "bizno": "01678",
+    "address": "대전 대덕구  선비마을로6번길7-5, 102호 (송촌동)",
+    "category": "커피전문점"
+  },
+  {
+    "name": "소망주유소",
+    "bizno": "38020",
+    "address": "대전 중구  보문산로307 (문화동)",
+    "category": "주유소"
+  },
+  {
+    "name": "소망주유소",
+    "bizno": "38020",
+    "address": "대전 중구  보문산로307 (문화동)",
+    "category": "주유소"
+  },
+  {
+    "name": "허갈닭강정 원내점",
+    "bizno": "00946",
+    "address": "대전 유성구  진잠로66번길56, 1층 (원내동)",
+    "category": "치킨전문점"
+  },
+  {
+    "name": "중리체형관리",
+    "bizno": "29341",
+    "address": "대전 대덕구  중리로16 (중리동)",
+    "category": "피부.체형미 관리"
+  },
+  {
+    "name": "한씨네찌개마을",
+    "bizno": "27514",
+    "address": "대전 유성구  테크노3로65 (관평동,한신에스메카 지상1층126호,127호)",
+    "category": "일반음식점"
+  },
+  {
+    "name": "진바니",
+    "bizno": "00589",
+    "address": "대전 서구  둔지로14 (둔산동)",
+    "category": "일반의류"
+  },
+  {
+    "name": "신장금이밥상",
+    "bizno": "32069",
+    "address": "대전 대덕구  대화로160, 지하,3동26호,지원상가, (대화동)",
+    "category": "일반음식점"
+  },
+  {
+    "name": "캠토 대전대서문점",
+    "bizno": "00281",
+    "address": "대전 동구  대학로62-64, 1층 (용운동)",
+    "category": "일반음식점"
+  },
+  {
+    "name": "형통상회",
+    "bizno": "09194",
+    "address": "대전 대덕구  오정로110번길59 (오정동)",
+    "category": "기타 식음료품"
+  },
+  {
+    "name": "KDC외형복원",
+    "bizno": "33184",
+    "address": "대전 유성구  관들1길39, 1층 (관평동)",
+    "category": "자동차정비"
+  },
+  {
+    "name": "공짱에너지",
+    "bizno": "28911",
+    "address": "대전 대덕구  한밭대로1006번길34 (오정동)",
+    "category": "기타 연료판매"
+  },
+  {
+    "name": "세계주산암산수학창의력연구학회 A매쓰셈",
+    "bizno": "01792",
+    "address": "대전 유성구  죽동로298번길74, 401호 (죽동)",
+    "category": "기타 교육.교습.학원"
+  },
+  {
+    "name": "사정마을",
+    "bizno": "33420",
+    "address": "대전 중구  대둔산로353 (사정동)",
+    "category": "일반음식점"
+  },
+  {
+    "name": "(주)해피버스데이",
+    "bizno": "01449",
+    "address": "대전 서구  도안동로11번길45, 301호 (가수원동,KD U PLAZA)",
+    "category": "뷔페.출장연회"
+  },
+  {
+    "name": "갈마서울치과",
+    "bizno": "02948",
+    "address": "대전 서구  신갈마로102, 401호 (갈마동,갈마그랜드플라자)",
+    "category": "치과"
+  },
+  {
+    "name": "갈마서울치과의원",
+    "bizno": "02948",
+    "address": "대전 서구 갈마동407번지 갈마그랜드프라자 4층 401호",
+    "category": "치과"
+  },
+  {
+    "name": "시온가스충전소",
+    "bizno": "30995",
+    "address": "대전 대덕구  신탄진로737 (신탄진동)",
+    "category": "주유소 (LPG)"
+  },
+  {
+    "name": "(주)제트에너지서대전주유소",
+    "bizno": "40507",
+    "address": "대전 유성구  계백로212 (방동)",
+    "category": "주유소"
+  },
+  {
+    "name": "규히바치",
+    "bizno": "00807",
+    "address": "대전 유성구  문화원로133, 1층 (봉명동,스톤빌)",
+    "category": "일반음식점"
+  },
+  {
+    "name": "스무디킹",
+    "bizno": "34621",
+    "address": "대전 유성구  대학로291,(지상1층)(구성동,외10필지 카이스트응용공화분야)(구성동)",
+    "category": "커피전문점"
+  },
+  {
+    "name": "(주)월드식자재마트판암점",
+    "bizno": "55136",
+    "address": "대전 동구  옥천로176번길15-4, 지하1층 (판암동)",
+    "category": "슈퍼마켓.마트"
+  },
+  {
+    "name": "대전청과 206번",
+    "bizno": "14156",
+    "address": "대전 대덕구 오정동705 오정동농수산물도매시장중도매인 206번",
+    "category": "농산물,청과물"
+  },
+  {
+    "name": "대전청과206번",
+    "bizno": "14156",
+    "address": "대전 대덕구 오정동705오정동농수산물도매시장중도매인206번",
+    "category": "농산물,청과물"
+  },
+  {
+    "name": "대전청과206번",
+    "bizno": "14156",
+    "address": "대전 대덕구 오정동705 오정동농수산물도매시장중도매인 206번",
+    "category": "농산물,청과물"
+  },
+  {
+    "name": "세븐일레븐 대전휴안팰리스점",
+    "bizno": "01715",
+    "address": "대전 유성구  유성대로710번길70, 101호 (봉명동,휴안팰리스)",
+    "category": "편의점"
+  },
+  {
+    "name": "행복가득주유소",
+    "bizno": "57561",
+    "address": "대전 중구  보문산로86 (산성동)",
+    "category": "주유소"
+  },
+  {
+    "name": "카페이화로",
+    "bizno": "43529",
+    "address": "대전 동구  동대전로154번길77, 1층 (자양동)",
+    "category": "일반음식점"
+  },
+  {
+    "name": "(주)다온에디션",
+    "bizno": "00595",
+    "address": "대전 대덕구  송촌남로51 (송촌동)",
+    "category": "가전제품"
+  },
+  {
+    "name": "자매식당",
+    "bizno": "16133",
+    "address": "대전 대덕구  대전로1177번길75,1층(오정동)",
+    "category": "일반음식점"
+  },
+  {
+    "name": "제일마트",
+    "bizno": "76401",
+    "address": "대전 동구  백룡로15-1 (자양동)",
+    "category": "슈퍼마켓.마트"
+  },
+  {
+    "name": "에스티",
+    "bizno": "28454",
+    "address": "대전 대덕구  신탄진동로41, 1층 (신탄진동)",
+    "category": "일반음식점"
+  },
+  {
+    "name": "대양가스충전소",
+    "bizno": "01688",
+    "address": "대전 동구  동대전로312 (가양동)",
+    "category": "주유소 (LPG)"
+  },
+  {
+    "name": "대덕주유소",
+    "bizno": "00662",
+    "address": "대전 대덕구  신탄진로470 (상서동)",
+    "category": "주유소"
+  },
+  {
+    "name": "유원주유소",
+    "bizno": "58266",
+    "address": "대전 동구  계족로513 (용전동)",
+    "category": "주유소"
+  },
+  {
+    "name": "리얼케익 노은점",
+    "bizno": "00689",
+    "address": "대전 유성구  노은로166, 108호 (지족동,계룡프라자)",
+    "category": "제과.제빵"
+  },
+  {
+    "name": "이차돌 괴정롯데점",
+    "bizno": "01438",
+    "address": "대전 서구  도솔로379, 1층 (괴정동)",
+    "category": "일반음식점"
+  },
+  {
+    "name": "(주)드래곤타이어둔산오정점",
+    "bizno": "27976",
+    "address": "대전 대덕구  대전로1040 (오정동)",
+    "category": "차량부품.용품"
+  },
+  {
+    "name": "중도매인 202번",
+    "bizno": "26219",
+    "address": "대전 대덕구  한밭대로1003번길155 (오정동)",
+    "category": "축산물,정육점"
+  },
+  {
+    "name": "(주) 리바이오랩(Leebiolab Inc.)",
+    "bizno": "00921",
+    "address": "대전 유성구  월드컵대로316, B02호 (상대동)",
+    "category": "건강보조식품"
+  },
+  {
+    "name": "롯데리아 월평점",
+    "bizno": "00048",
+    "address": "대전 서구  월평로54, 1층 (월평동)",
+    "category": "패스트푸드점"
+  },
+  {
+    "name": "삼경가스(주)",
+    "bizno": "04273",
+    "address": "대전 중구  문화로8 (산성동)",
+    "category": "주유소 (LPG)"
+  },
+  {
+    "name": "삼경가스(주) 충전소",
+    "bizno": "04273",
+    "address": "대전 중구  문화로8,(산성동)",
+    "category": "주유소 (LPG)"
+  },
+  {
+    "name": "덕구네마카롱",
+    "bizno": "86054",
+    "address": "대전 대덕구  홍도로129번길67, 1층 (중리동)",
+    "category": "일반음식점"
+  },
+  {
+    "name": "리더스공부방",
+    "bizno": "00513",
+    "address": "대전 서구  신갈마로209번길58, 101호 (갈마동)",
+    "category": "기타 교육.교습.학원"
+  },
+  {
+    "name": "광목나들이",
+    "bizno": "36143",
+    "address": "대전 유성구  원신흥남로42번길6-34 (원신흥동)",
+    "category": "침구 및 수예품"
+  },
+  {
+    "name": "놀라운하루",
+    "bizno": "68321",
+    "address": "대전 대덕구  한남로61, 지하1층 (오정동)",
+    "category": "식음료(기타)"
+  },
+  {
+    "name": "놀라운하루",
+    "bizno": "68321",
+    "address": "대전 대덕구  계족로586번길30 (중리동)",
+    "category": "식음료(기타)"
+  },
+  {
+    "name": "최선생수학교습소",
+    "bizno": "95326",
+    "address": "대전 서구 흑석동920번지 2층",
+    "category": "기타 교육.교습.학원"
+  },
+  {
+    "name": "오케이마트",
+    "bizno": "36842",
+    "address": "대전 유성구  계룡로74번길55, 1층 (봉명동)",
+    "category": "슈퍼마켓.마트"
+  },
+  {
+    "name": "창성가스",
+    "bizno": "13316",
+    "address": "대전 서구  갈마로335 (가장동)",
+    "category": "주유소 (LPG)"
+  },
+  {
+    "name": "힐링맥주클럽",
+    "bizno": "01313",
+    "address": "대전 대덕구  송촌남로56번길1, 2층 (송촌동)",
+    "category": "일반주점"
+  },
+  {
+    "name": "명직 식당",
+    "bizno": "00359",
+    "address": "대전 서구  동서대로1106, 1층 (변동)",
+    "category": "일반음식점"
+  },
+  {
+    "name": "착한식당",
+    "bizno": "00422",
+    "address": "대전 중구  동서대로1303번길14, 1층 (오류동)",
+    "category": "일반음식점"
+  },
+  {
+    "name": "참좋은주유소",
+    "bizno": "08951",
+    "address": "대전 동구  계족로501 (용전동)",
+    "category": "주유소"
+  },
+  {
+    "name": "햇살약국",
+    "bizno": "00069",
+    "address": "대전 유성구  도안대로575, 102호 (봉명동)",
+    "category": "약국"
+  },
+  {
+    "name": "농업회사법인 (주)유성축산",
+    "bizno": "00784",
+    "address": "대전 대덕구  석봉로44번길59 (석봉동)",
+    "category": "축산물,정육점"
+  },
+  {
+    "name": "(주)제일상사",
+    "bizno": "15571",
+    "address": "대전 중구  대둔산로408번길37 (산성동)",
+    "category": "농산물,청과물"
+  },
+  {
+    "name": "서울아산이비인후과",
+    "bizno": "79323",
+    "address": "대전 서구  구봉로131번길49, 2층 (관저동)",
+    "category": "이비인후과"
+  },
+  {
+    "name": "(주)월드스포츠컨설팅동구국",
+    "bizno": "00223",
+    "address": "대전 동구  가양로9 (가양동,동구국민체육센터)",
+    "category": "기타 취미.레저.스포츠"
+  },
+  {
+    "name": "상상초밥",
+    "bizno": "52466",
+    "address": "대전 동구  용운로142, 102호 (용운동)",
+    "category": "일식전문점"
+  },
+  {
+    "name": "남대전서비스기아오토큐(주)",
+    "bizno": "22015",
+    "address": "대전 동구  대전로265 (대성동)",
+    "category": "자동차정비"
+  },
+  {
+    "name": "(주)대림주유소",
+    "bizno": "01305",
+    "address": "대전 서구  계백로1290 (정림동)",
+    "category": "주유소"
+  },
+  {
+    "name": "태선상사",
+    "bizno": "65515",
+    "address": "대전 서구  신갈마로145 (갈마동)",
+    "category": "자동차정비"
+  },
+  {
+    "name": "르뺑99-1",
+    "bizno": "00371",
+    "address": "대전 유성구  온천북로33번길22-3, 1층 101호 (봉명동)",
+    "category": "제과.제빵"
+  },
+  {
+    "name": "브레드코코",
+    "bizno": "21446",
+    "address": "대전 유성구  상대동로18, 102호 (상대동)",
+    "category": "제과.제빵"
+  },
+  {
+    "name": "황금주유소",
+    "bizno": "85133",
+    "address": "대전 서구  동서대로1081 (내동)",
+    "category": "주유소"
+  },
+  {
+    "name": "하나로주유소",
+    "bizno": "81051",
+    "address": "대전 중구 안영동673-1번지 673-2",
+    "category": "주유소"
+  },
+  {
+    "name": "구이구이쪽갈비노은점",
+    "bizno": "23158",
+    "address": "대전 유성구  노은로151, 1층 103호 (가나파로스빌2) (지족동)",
+    "category": "일반음식점"
+  },
+  {
+    "name": "(주)코리아요리아트아카데미대전",
+    "bizno": "01247",
+    "address": "대전 서구  대덕대로216, 5층 502호 (둔산동)",
+    "category": "기술.직업훈련학원"
+  },
+  {
+    "name": "(주)혼정보통신",
+    "bizno": "02014",
+    "address": "대전 유성구  유성대로780, 2층 (장대동)",
+    "category": "기타 교육.교습.학원"
+  },
+  {
+    "name": "(주)티제이코퍼레이션",
+    "bizno": "01056",
+    "address": "대전 서구  도솔로483번길54 (탄방동)",
+    "category": "차량부품.용품"
+  },
+  {
+    "name": "대양축산",
+    "bizno": "52660",
+    "address": "대전 대덕구  중리서로43, 1층 (중리동)",
+    "category": "축산물,정육점"
+  },
+  {
+    "name": "주식회사제트에너지동서로점",
+    "bizno": "01064",
+    "address": "대전 중구  동서대로1293 (오류동)",
+    "category": "주유소"
+  },
+  {
+    "name": "설빙(테크노점)",
+    "bizno": "00788",
+    "address": "대전 유성구  테크노4로105, 지상2층 208호,209호 (관평동,대덕티프라자)",
+    "category": "일반음식점"
+  },
+  {
+    "name": "농협 중도매인 294번",
+    "bizno": "10949",
+    "address": "대전 대덕구  한밭대로987 (오정동)",
+    "category": "농산물,청과물"
+  },
+  {
+    "name": "(주)동선관광",
+    "bizno": "02071",
+    "address": "대전 서구  월평로77, 201호 (월평동)",
+    "category": "여행사"
+  },
+  {
+    "name": "(주)이앤애드",
+    "bizno": "95574",
+    "address": "대전 유성구  수통골로53, 3층 (덕명동)",
+    "category": "광고기획.대행업"
+  },
+  {
+    "name": "(주)하이홀딩스",
+    "bizno": "35029",
+    "address": "대전 대덕구  계족산로7,,1,2층(중리동)",
+    "category": "일반음식점"
+  },
+  {
+    "name": "(주)하이홀딩스",
+    "bizno": "35029",
+    "address": "대전 대덕구  계족산로7, 1층 (중리동,하이빌딩)",
+    "category": "기타 상품 판매점"
+  },
+  {
+    "name": "대전조이약국",
+    "bizno": "98420",
+    "address": "대전 서구  계룡로553번길18, 1층 102호 (탄방동,조이빌딩)",
+    "category": "약국"
+  },
+  {
+    "name": "신흥이마트(주)",
+    "bizno": "00622",
+    "address": "대전 유성구  봉산로39, 상가 101,103,104,105,106,107,108,109,110,111호 (송강동)",
+    "category": "슈퍼마켓.마트"
+  },
+  {
+    "name": "24아프리카동물메디컬센터",
+    "bizno": "00520",
+    "address": "대전 서구  문정로16, 2층 (탄방동)",
+    "category": "동물병원"
+  },
+  {
+    "name": "둔산하늘약국",
+    "bizno": "34297",
+    "address": "대전 서구  둔산중로38, 601호 (둔산동,메트로존)",
+    "category": "약국"
+  },
+  {
+    "name": "둔산하늘약국",
+    "bizno": "34297",
+    "address": "대전 서구  둔산중로38, 6층 (둔산동,메트로존)",
+    "category": "약국"
+  },
+  {
+    "name": "중도매인102번",
+    "bizno": "94153",
+    "address": "대전 유성구  노은동로33, 농수산물도매시장 (노은동)",
+    "category": "농산물,청과물"
+  },
+  {
+    "name": "중도매인102번",
+    "bizno": "94153",
+    "address": "대전 유성구  노은동로33 (노은동,농수산물도매시장)",
+    "category": "농산물,청과물"
+  },
+  {
+    "name": "호야사진갤러리",
+    "bizno": "01180",
+    "address": "대전 중구  계백로1615번길45, 1층 (유천동)",
+    "category": "사진관. 현상소"
+  },
+  {
+    "name": "하나마트천동점",
+    "bizno": "00497",
+    "address": "대전 동구  대전로542번길95, 1층 101호 천동 (천동)",
+    "category": "슈퍼마켓.마트"
+  },
+  {
+    "name": "도네누대흥점",
+    "bizno": "46725",
+    "address": "대전 중구  중앙로122번길25, 1층 (대흥동)",
+    "category": "일반음식점"
+  },
+  {
+    "name": "태성주유소",
+    "bizno": "01375",
+    "address": "대전 중구  동서대로1459 (중촌동)",
+    "category": "주유소"
+  },
+  {
+    "name": "오룡대형약국",
+    "bizno": "00075",
+    "address": "대전 중구  계룡로809, 1층 (용두동,동성빌딩)",
+    "category": "약국"
+  },
+  {
+    "name": "도마진실주유소",
+    "bizno": "00618",
+    "address": "대전 서구  도산로123 (도마동)",
+    "category": "주유소"
+  },
+  {
+    "name": "맥도날드대전신탄진디티점",
+    "bizno": "54618",
+    "address": "대전 대덕구  신탄진로605, ,1,2층 (상서동)",
+    "category": "패스트푸드점"
+  },
+  {
+    "name": "별리달리",
+    "bizno": "83256",
+    "address": "대전 유성구  궁동로18번길45, 2층 (궁동)",
+    "category": "일반음식점"
+  },
+  {
+    "name": "더브레인코어 과학학원",
+    "bizno": "01511",
+    "address": "대전 서구  문예로19, 701호 (탄방동,스카이빌딩)",
+    "category": "입시학원,보습학원"
+  },
+  {
+    "name": "햇잎푸드(주)",
+    "bizno": "01476",
+    "address": "대전 서구  문예로73, 지하층 101호 (둔산동)",
+    "category": "일반음식점"
+  },
+  {
+    "name": "햇쌈불냉면둔산동본점",
+    "bizno": "01476",
+    "address": "대전 서구  문예로73, 1층 101-3호 (둔산동)",
+    "category": "일반음식점"
+  },
+  {
+    "name": "고베규카츠대전은행점",
+    "bizno": "00042",
+    "address": "대전 중구  대종로480번길7, 2층 (은행동)",
+    "category": "일식전문점"
+  },
+  {
+    "name": "풍년기물",
+    "bizno": "57523",
+    "address": "대전 중구  동서대로1193번길21 (태평동)",
+    "category": "기타 가정.주방용품"
+  },
+  {
+    "name": "풍년기물",
+    "bizno": "57523",
+    "address": "대전 중구  동서대로1193번길21 (태평동)",
+    "category": "가전제품"
+  },
+  {
+    "name": "명성스틸",
+    "bizno": "00168",
+    "address": "대전 유성구  갑천로361-32 (탑립동)",
+    "category": "기타 건축자재"
+  },
+  {
+    "name": "상신칼국수",
+    "bizno": "95428",
+    "address": "대전 서구  변동로93, 1층 (변동)",
+    "category": "일반음식점"
+  },
+  {
+    "name": "오약국",
+    "bizno": "75652",
+    "address": "대전 동구  옥천로180번길4 (판암동)",
+    "category": "약국"
+  },
+  {
+    "name": "오약국",
+    "bizno": "75652",
+    "address": "대전 동구  옥천로180번길4 (판암동)",
+    "category": "약국"
+  },
+  {
+    "name": "(주)찬장",
+    "bizno": "01060",
+    "address": "대전 유성구  유성대로668번길81, 1층 104호, 105호, 106호, 109호, 110호, 111호 (구암동,유성타워)",
+    "category": "식음료(기타)"
+  },
+  {
+    "name": "산내제일주유소",
+    "bizno": "20128",
+    "address": "대전 동구  대전로269 (대성동)",
+    "category": "주유소"
+  },
+  {
+    "name": "신탄진IC주유소",
+    "bizno": "00406",
+    "address": "대전 대덕구  신탄진로665 (평촌동)",
+    "category": "주유소"
+  },
+  {
+    "name": "(주)다경물류",
+    "bizno": "32828",
+    "address": "대전 동구  대전로408,(가오동)",
+    "category": "슈퍼마켓.마트"
+  },
+  {
+    "name": "대전전자담배 스카이베이프 복합터미널점",
+    "bizno": "51224",
+    "address": "대전 동구  동서대로1705번길5, 1층 101-1호 (용전동)",
+    "category": "기타 상품 판매점"
+  },
+  {
+    "name": "수상한과일가게",
+    "bizno": "01764",
+    "address": "대전 중구  계백로1615번길45, 1층 101호 (유천동)",
+    "category": "농산물,청과물"
+  },
+  {
+    "name": "(주)석교주유소",
+    "bizno": "00507",
+    "address": "대전 중구  대종로207 (석교동)",
+    "category": "주유소"
+  },
+  {
+    "name": "오성 E L D",
+    "bizno": "46834",
+    "address": "대전 대덕구  대화15길122 (대화동)",
+    "category": "기타"
+  },
+  {
+    "name": "(주)사랑애텔레콤",
+    "bizno": "60177",
+    "address": "대전 서구  동서대로1089 (가장동)",
+    "category": "통신기기"
+  },
+  {
+    "name": "노아외식산업(주)한밭도서관",
+    "bizno": "09517",
+    "address": "대전 중구  서문로10 (문화동)",
+    "category": "기타 음식점"
+  },
+  {
+    "name": "노아외식산업(주)한밭도서관점",
+    "bizno": "09517",
+    "address": "대전 중구  서문로10 (문화동)",
+    "category": "기타 음식점"
+  },
+  {
+    "name": "(주)황제주유소",
+    "bizno": "03950",
+    "address": "대전 유성구  대덕대로934,(화암동)",
+    "category": "주유소"
+  },
+  {
+    "name": "(주)대청에프앤씨",
+    "bizno": "96749",
+    "address": "대전 대덕구  대화로50번길57-37 (대화동)",
+    "category": "수산물,건어물"
+  },
+  {
+    "name": "오케이한우한돈식당",
+    "bizno": "46490",
+    "address": "대전 유성구 봉명동556-21번지,외1필지 지상2층",
+    "category": "일반음식점"
+  },
+  {
+    "name": "한빛전기조명설비",
+    "bizno": "05238",
+    "address": "대전 유성구  어은로57 (어은동,한빛프라자1층144호,145호)",
+    "category": "조명기구. 전기"
+  },
+  {
+    "name": "대전전자담배 스카이베이프 은행동점",
+    "bizno": "00951",
+    "address": "대전 중구  중앙로164번길17, 1층 (은행동)",
+    "category": "기타 상품 판매점"
+  },
+  {
+    "name": "톤즈의원 대전둔산점",
+    "bizno": "91740",
+    "address": "대전 서구  대덕대로222, 2층203호,204호 (둔산동,강남프라자)",
+    "category": "피부과"
+  },
+  {
+    "name": "경진",
+    "bizno": "00186",
+    "address": "대전 대덕구  대화로160, 15동 1층 114호 (대화동,산업용재유통상가)",
+    "category": "기타 건축자재"
+  },
+  {
+    "name": "(주)이포크축산유통",
+    "bizno": "01526",
+    "address": "대전 중구  산서로71번길14 (사정동)",
+    "category": "축산물,정육점"
+  },
+  {
+    "name": "수안초밥",
+    "bizno": "00946",
+    "address": "대전 유성구  대학로60, 2층 213호 (봉명동)",
+    "category": "일식전문점"
+  },
+  {
+    "name": "(주)삼광레이저",
+    "bizno": "51436",
+    "address": "대전 유성구  테크노2로13-7 (관평동)",
+    "category": "기타"
+  },
+  {
+    "name": "가오예시티약국",
+    "bizno": "55182",
+    "address": "대전 동구  동구청로95, 1층 103호 (가오동,예시티빌딩)",
+    "category": "약국"
+  },
+  {
+    "name": "대전은행동맛집별리달리돈까스",
+    "bizno": "01766",
+    "address": "대전 중구  중앙로156번길28, 2층 (은행동)",
+    "category": "일반음식점"
+  },
+  {
+    "name": "동물원주유소",
+    "bizno": "87560",
+    "address": "대전 중구  대둔산로270 (사정동)",
+    "category": "주유소"
+  },
+  {
+    "name": "이상주내과의원",
+    "bizno": "00059",
+    "address": "대전 중구  계룡로922, 2층 215호, 216호 (문화동)",
+    "category": "내과"
+  },
+  {
+    "name": "주식회사 디에이치건설",
+    "bizno": "00998",
+    "address": "대전 서구  관저동로170, 403-1호 (관저동,건양타워)",
+    "category": "기타 건축자재"
+  },
+  {
+    "name": "선우상회",
+    "bizno": "58684",
+    "address": "대전 대덕구  한밭대로993 (오정동)",
+    "category": "건강보조식품"
+  },
+  {
+    "name": "하이오일(주)신탄진알뜰주유소",
+    "bizno": "27159",
+    "address": "대전 대덕구  대덕대로1527번길374, 1층 (신탄진동)",
+    "category": "주유소"
+  },
+  {
+    "name": "(주)따뜻한집",
+    "bizno": "01746",
+    "address": "대전 동구  우암로347-3, 1층 (가양동)",
+    "category": "기타 건축자재"
+  },
+  {
+    "name": "(주)뷰티뜰",
+    "bizno": "01176",
+    "address": "대전 중구  동서대로1439번길10, 101호 (중촌동)",
+    "category": "기타 건축자재"
+  },
+  {
+    "name": "카페오름",
+    "bizno": "67206",
+    "address": "대전 서구  월평북로11, 상가동 203, 204호 (월평동,주공아파트)",
+    "category": "커피전문점"
+  },
+  {
+    "name": "(주)북대전현대서비스",
+    "bizno": "02425",
+    "address": "대전 대덕구  대전로1324 (읍내동)",
+    "category": "자동차정비"
+  },
+  {
+    "name": "유정식품",
+    "bizno": "00265",
+    "address": "대전 동구  옥천로96번길18-5 (판암동)",
+    "category": "기타 식음료품"
+  },
+  {
+    "name": "케이엠티(KMT)약국",
+    "bizno": "32534",
+    "address": "대전 서구  계룡로586, 105호 (괴정동,코리아메디컬타워)",
+    "category": "약국"
+  },
+  {
+    "name": "벨류코퍼레이션",
+    "bizno": "00281",
+    "address": "대전 유성구  유성대로811번길26 (장대동)",
+    "category": "기타 식음료품"
+  },
+  {
+    "name": "아이쿱(iCOOP)대전한의원",
+    "bizno": "00342",
+    "address": "대전 서구  문예로7, 2층 (탄방동,COOP생협한밭센터)",
+    "category": "한의원"
+  },
+  {
+    "name": "(주)용운주유소",
+    "bizno": "20846",
+    "address": "대전 동구  백룡로77 (용운동)",
+    "category": "주유소"
+  },
+  {
+    "name": "케이앤엘에너지(주)용전셀프주유소",
+    "bizno": "01898",
+    "address": "대전 동구  동서대로1627 (홍도동)",
+    "category": "주유소"
+  },
+  {
+    "name": "(주)카메라대학병원",
+    "bizno": "76364",
+    "address": "대전 중구  중앙로170 (은행동)",
+    "category": "카메라. 캠코더"
+  },
+  {
+    "name": "우드스탁",
+    "bizno": "07105",
+    "address": "대전 대덕구  한밭대로1063 (오정동)",
+    "category": "기타 건축자재"
+  },
+  {
+    "name": "(주)수덕베어링",
+    "bizno": "39170",
+    "address": "대전 대덕구  대화로160, 1동 117호 (대화동,산업용재유통상가)",
+    "category": "기타 가정.주방용품"
+  },
+  {
+    "name": "선미식품",
+    "bizno": "53497",
+    "address": "대전 대덕구  한밭대로976 (오정동)",
+    "category": "기타 식음료품"
+  },
+  {
+    "name": "연세바로치과의원",
+    "bizno": "00041",
+    "address": "대전 서구  대덕대로203,501호(둔산동,둔산미래빌딩)",
+    "category": "치과"
+  },
+  {
+    "name": "연세고운미소치과의원",
+    "bizno": "00041",
+    "address": "대전 서구  대덕대로203, 501호 (둔산동,둔산미래빌딩)",
+    "category": "치과"
+  },
+  {
+    "name": "주식회사더원덴탈",
+    "bizno": "01922",
+    "address": "대전 서구  갈마로125번길12, 104호 (갈마동)",
+    "category": "기타 약품.의료기기"
+  },
+  {
+    "name": "(주)연합상사",
+    "bizno": "04338",
+    "address": "대전 대덕구  아리랑로133,(읍내동)",
+    "category": "차량부품.용품"
+  },
+  {
+    "name": "신탄할인마트",
+    "bizno": "18183",
+    "address": "대전 대덕구  석봉로37번길27 (석봉동)",
+    "category": "슈퍼마켓.마트"
+  },
+  {
+    "name": "티벌컨(주)",
+    "bizno": "01076",
+    "address": "대전 동구  산내로516 (상소동)",
+    "category": "기타 수리.수선전문"
+  },
+  {
+    "name": "배꼽시계",
+    "bizno": "00493",
+    "address": "대전 대덕구  대덕대로1402, , 1.2층 (신일동)",
+    "category": "일반음식점"
+  },
+  {
+    "name": "지이파츠(GE PARTS)",
+    "bizno": "00862",
+    "address": "대전 중구  뿌리공원로7번길52 (안영동)",
+    "category": "차량부품.용품"
+  },
+  {
+    "name": "덕성셀프주유소",
+    "bizno": "00019",
+    "address": "대전 동구  대전로287, 1층 (대성동)",
+    "category": "주유소"
+  },
+  {
+    "name": "오정마트",
+    "bizno": "17296",
+    "address": "대전 대덕구  오정로23,(오정동)",
+    "category": "슈퍼마켓.마트"
+  },
+  {
+    "name": "학교법인 대전기독학원",
+    "bizno": "03935",
+    "address": "대전 대덕구  한남로70, 한남대학교 56주년기념관 2,층 (오정동)",
+    "category": "커피전문점"
+  },
+  {
+    "name": "할리스커피대전한남대점학교법인대",
+    "bizno": "03935",
+    "address": "대전 대덕구  한남로65, 1,2층 (오정동)",
+    "category": "커피전문점"
+  },
+  {
+    "name": "임대장대전관평점",
+    "bizno": "00489",
+    "address": "대전 유성구  관들4길11 (관평동)",
+    "category": "일반음식점"
+  },
+  {
+    "name": "(주)늘픔이엔티",
+    "bizno": "00066",
+    "address": "대전 유성구  대덕대로577번길37, 203호 (도룡동,늘사랑교회)",
+    "category": "기타 서비스"
+  },
+  {
+    "name": "안영ic주유소",
+    "bizno": "54582",
+    "address": "대전 중구  대둔산로188,(안영동)",
+    "category": "주유소"
+  },
+  {
+    "name": "온약국",
+    "bizno": "46091",
+    "address": "대전 서구  대덕대로396, 101호 (만년동)",
+    "category": "약국"
+  },
+  {
+    "name": "행복 한 그릇",
+    "bizno": "75050",
+    "address": "대전 서구  용문로99, 1층 (용문동)",
+    "category": "일반음식점"
+  },
+  {
+    "name": "(주)일당",
+    "bizno": "52231",
+    "address": "대전 유성구  계룡로59번길36,(봉명동)",
+    "category": "일반음식점"
+  },
+  {
+    "name": "(주)하나주유소",
+    "bizno": "38485",
+    "address": "대전 유성구  유성대로1127,(하기동)",
+    "category": "주유소"
+  },
+  {
+    "name": "역전할머니맥주 대전우송대점",
+    "bizno": "00905",
+    "address": "대전 동구  동대전로138-1, 1층 (자양동)",
+    "category": "일반주점"
+  },
+  {
+    "name": "가람유통농업회사법인주식회사",
+    "bizno": "67005",
+    "address": "대전 대덕구  오정로110번길17 (오정동)",
+    "category": "농산물,청과물"
+  },
+  {
+    "name": "(주)위너지비엠",
+    "bizno": "29967",
+    "address": "대전 서구  월평로87번길29 (월평동,위너빌딩)",
+    "category": "기타 서비스"
+  },
+  {
+    "name": "이디야 대전구암동점",
+    "bizno": "29967",
+    "address": "대전 유성구  현충원로347번길54, 1층 (구암동)",
+    "category": "커피전문점"
+  },
+  {
+    "name": "태양당약국",
+    "bizno": "47906",
+    "address": "대전 중구  목중로25, 1층 (목동)",
+    "category": "약국"
+  },
+  {
+    "name": "부흥상사",
+    "bizno": "82608",
+    "address": "대전 대덕구  오정로110번길72, 1층 (오정동)",
+    "category": "농산물,청과물"
+  },
+  {
+    "name": "부흥상사",
+    "bizno": "82608",
+    "address": "대전 서구  남선로45 (탄방동)",
+    "category": "농산물,청과물"
+  },
+  {
+    "name": "금강주유소",
+    "bizno": "00373",
+    "address": "대전 대덕구  신탄진로536 (상서동)",
+    "category": "주유소"
+  },
+  {
+    "name": "대전식품앤순대농업회사법인주",
+    "bizno": "00407",
+    "address": "대전 대덕구  한남로114번길52 (오정동)",
+    "category": "식음료(기타)"
+  },
+  {
+    "name": "한사랑365의원",
+    "bizno": "03914",
+    "address": "대전 서구  대덕대로222, 5,6,9층 (둔산동,강남프라자)",
+    "category": "내과"
+  },
+  {
+    "name": "라운지엑스 소제",
+    "bizno": "16839",
+    "address": "대전 동구  수향길19 (소제동)",
+    "category": "커피전문점"
+  },
+  {
+    "name": "라운지엑스 소제 양갱갱갱",
+    "bizno": "16839",
+    "address": "대전 동구  수향1길12 (소제동)",
+    "category": "커피전문점"
+  },
+  {
+    "name": "(주) 우드앤",
+    "bizno": "01606",
+    "address": "대전 대덕구  우암로442번길10 (비래동)",
+    "category": "기타 건축자재"
+  },
+  {
+    "name": "(재)한국산업보건연구재단 비엠엘의원",
+    "bizno": "00244",
+    "address": "대전 동구  동대전로332, 5층 (가양동)",
+    "category": "내과"
+  },
+  {
+    "name": "(주)서대전 IC self 주유소",
+    "bizno": "22047",
+    "address": "대전 유성구  계백로476 (방동)",
+    "category": "주유소"
+  },
+  {
+    "name": "대전원예35호 (삼오유통)",
+    "bizno": "00389",
+    "address": "대전 유성구  노은동로33 (노은동)",
+    "category": "농산물,청과물"
+  },
+  {
+    "name": "(주)홍커뮤니케이션즈",
+    "bizno": "02778",
+    "address": "대전 유성구  가정로306-7, 1층 (도룡동)",
+    "category": "식음료(기타)"
+  },
+  {
+    "name": "5904얼큰이유천",
+    "bizno": "00397",
+    "address": "대전 중구  유천로17, 1층 (유천동)",
+    "category": "일반음식점"
+  },
+  {
+    "name": "(주)와이컴퍼니",
+    "bizno": "01056",
+    "address": "대전 유성구  자운로90, 2층 면회소동 (자운동)",
+    "category": "일반음식점"
+  },
+  {
+    "name": "온어스(주)와이컴퍼니",
+    "bizno": "01056",
+    "address": "대전 유성구  과학로125, 지상1층 (어은동)",
+    "category": "일반음식점"
+  },
+  {
+    "name": "텐브릭스",
+    "bizno": "00733",
+    "address": "대전 유성구  지족로349번길18, 2층 2호 (지족동,모닝빌)",
+    "category": "기타 식음료품"
+  },
+  {
+    "name": "(주)LF네트웍스대전아울렛점",
+    "bizno": "36282",
+    "address": "대전 동구  은어송로72 (가오동)",
+    "category": "기타 레저,스포츠용품"
+  },
+  {
+    "name": "신탄진(상)휴게소 주유소 재향군인회",
+    "bizno": "07228",
+    "address": "대전 대덕구  산업단지로27 (상서동)",
+    "category": "주유소 (LPG)"
+  },
+  {
+    "name": "신탄진(상)휴게소 주유소 재향군인회",
+    "bizno": "07228",
+    "address": "대전 대덕구  산업단지로27 (상서동)",
+    "category": "주유소"
+  },
+  {
+    "name": "지에스칼텍스(주)GS사이언스주유소",
+    "bizno": "02125",
+    "address": "대전 유성구  대덕대로539 (가정동)",
+    "category": "주유소"
+  },
+  {
+    "name": "씨앤에스유통(주)회덕아이씨주유소",
+    "bizno": "00825",
+    "address": "대전 대덕구  갑천도시고속도로1084 (신대동)",
+    "category": "주유소"
+  },
+  {
+    "name": "동일석유(주)삼영충전소",
+    "bizno": "06338",
+    "address": "대전 중구  대전천서로749-1 (중촌동)",
+    "category": "주유소 (LPG)"
+  },
+  {
+    "name": "지에스칼텍스(주)충대앞주유소",
+    "bizno": "09173",
+    "address": "대전 유성구  대학로85 (궁동)",
+    "category": "주유소"
+  },
+  {
+    "name": "현대오일뱅크(주)직영세종관문셀프",
+    "bizno": "01310",
+    "address": "대전 유성구  북유성대로288, 세종주유소 (하기동)",
+    "category": "주유소"
+  },
+  {
+    "name": "현대오일뱅크(주)직영 대덕주유소",
+    "bizno": "15910",
+    "address": "대전 대덕구  신탄진로470, 대덕주유소 (상서동)",
+    "category": "주유소"
+  },
+  {
+    "name": "지에스칼텍스(주)북유성IC주유소",
+    "bizno": "10781",
+    "address": "대전 유성구  북유성대로408 (외삼동)",
+    "category": "주유소"
+  },
+  {
+    "name": "지에스칼텍스(주)덕명주유소",
+    "bizno": "09192",
+    "address": "대전 유성구  현충원로283, 1층 (덕명동,GS칼텍스)",
+    "category": "주유소"
+  },
+  {
+    "name": "현대오일뱅크(주)송강주유소",
+    "bizno": "10684",
+    "address": "대전 유성구  대덕대로1131 (송강동)",
+    "category": "주유소"
+  },
+  {
+    "name": "현대오일뱅크(주)직영 스마트셀프",
+    "bizno": "01555",
+    "address": "대전 유성구  엑스포로222, 스마트주유소 (원촌동)",
+    "category": "주유소"
+  },
+  {
+    "name": "현대오일뱅크 (주)직영 대전청사셀",
+    "bizno": "01302",
+    "address": "대전 서구  대덕대로188 (둔산동,,대전청사주유소)",
+    "category": "주유소"
+  },
+  {
+    "name": "중도석유(주)오정동주유소",
+    "bizno": "02510",
+    "address": "대전 대덕구  대전로1144 (오정동)",
+    "category": "주유소"
+  },
+  {
+    "name": "현대오일뱅크(주)직영산내셀프주유",
+    "bizno": "01318",
+    "address": "대전 동구  대전로292 (대성동)",
+    "category": "주유소"
+  },
+  {
+    "name": "씨앤에스유통(주)구도일주유소 도",
+    "bizno": "00583",
+    "address": "대전 서구  도안동로277 (도안동)",
+    "category": "주유소"
+  },
+  {
+    "name": "현대정유(주)충무주유소",
+    "bizno": "13810",
+    "address": "대전 중구  충무로141 (부사동)",
+    "category": "주유소"
+  },
+  {
+    "name": "극동유화(주)한밭주유소",
+    "bizno": "00510",
+    "address": "대전 서구  문정로3 (둔산동)",
+    "category": "주유소"
+  },
+  {
+    "name": "쎄븐일레븐대전노은점",
+    "bizno": "16747",
+    "address": "대전 유성구  은구비남로33번길36 (지족동)",
+    "category": "편의점"
+  },
+  {
+    "name": "현대오일뱅크(주)직영 4공단주유소",
+    "bizno": "01163",
+    "address": "대전 대덕구  대덕대로1412 (신일동,4공단주유소)",
+    "category": "주유소"
+  },
+  {
+    "name": "씨앤에스유통 ㈜호수공원주유소",
+    "bizno": "44462",
+    "address": "대전 서구  계백로1259 (정림동)",
+    "category": "주유소"
+  },
+  {
+    "name": "우리하나에너지(주)우리셀프주유소",
+    "bizno": "01350",
+    "address": "대전 서구  동서대로1120 (변동)",
+    "category": "주유소"
+  },
+  {
+    "name": "세븐일레븐대덕연구단지점",
+    "bizno": "11612",
+    "address": "대전 유성구  어은로48번길1, 1층 (어은동,대일빌딩)",
+    "category": "편의점"
+  },
+  {
+    "name": "현대오일뱅크(주)직영 만년교셀프",
+    "bizno": "01342",
+    "address": "대전 서구  계룡로202, 만년교주유소 (월평동)",
+    "category": "주유소"
+  },
+  {
+    "name": "중도석유(주)월드컵주유소",
+    "bizno": "08271",
+    "address": "대전 서구  문정로12 (탄방동)",
+    "category": "주유소"
+  },
+  {
+    "name": "현대오일뱅크(주)직영홍도셀프주유",
+    "bizno": "01124",
+    "address": "대전 동구  동서대로1627, 홍도주유소 (홍도동)",
+    "category": "주유소"
+  },
+  {
+    "name": "현대오일뱅크(주)직영 럭키셀프주",
+    "bizno": "01331",
+    "address": "대전 대덕구  한밭대로1007 (오정동,,럭키주유소)",
+    "category": "주유소"
+  },
+  {
+    "name": "현대오일뱅크 (주)직영 대덕산단주유소",
+    "bizno": "34345",
+    "address": "대전 대덕구  문평동로2 (문평동)",
+    "category": "주유소"
+  },
+  {
+    "name": "내트럭(주)남대전사업소",
+    "bizno": "37791",
+    "address": "대전 동구  대전로1, 1층 (구도동,남대전 종합물류단지F1블럭)",
+    "category": "주유소"
+  },
+  {
+    "name": "내트럭(주)남대전사업소",
+    "bizno": "37791",
+    "address": "대전 동구  대전로1, 1층 남대전종합물류단지F1블럭 (구도동)",
+    "category": "주유소 (LPG)"
+  },
+  {
+    "name": "내트럭(주)남대전사업소",
+    "bizno": "37791",
+    "address": "대전 동구  대전로1, 1층 (구도동)",
+    "category": "주유소"
+  },
+  {
+    "name": "현대오일뱅크(주)직영중촌셀프주유",
+    "bizno": "01502",
+    "address": "대전 중구  동서대로1434, 중촌주유소 (선화동)",
+    "category": "주유소"
+  },
+  {
+    "name": "㈜농협유통 하나로주유소",
+    "bizno": "01973",
+    "address": "대전 중구  대둔산로199번길43 (안영동)",
+    "category": "주유소"
+  },
+  {
+    "name": "현대오일뱅크(주)직영 노은주유소",
+    "bizno": "01266",
+    "address": "대전 유성구  노은동로79 (노은동,,노은주유소)",
+    "category": "주유소"
+  },
+  {
+    "name": "지에스칼텍스(주)대덕밸리주유소",
+    "bizno": "32975",
+    "address": "대전 유성구  대덕대로938, 120-6 (화암동)",
+    "category": "주유소"
+  },
+  {
+    "name": "중도석유(주)대덕주유소",
+    "bizno": "02980",
+    "address": "대전 서구  월평북로84 (월평동)",
+    "category": "주유소"
+  },
+  {
+    "name": "지에스칼텍스(주)정다운주유소",
+    "bizno": "19346",
+    "address": "대전 유성구  북유성대로51 (노은동)",
+    "category": "주유소"
+  },
+  {
+    "name": "중도석유도마동주유소",
+    "bizno": "00022",
+    "address": "대전 서구  계백로1371 (도마동)",
+    "category": "주유소"
+  },
+  {
+    "name": "서대전농협주유소",
+    "bizno": "21677",
+    "address": "대전 중구  계백로1555 (유천동)",
+    "category": "주유소"
+  },
+  {
+    "name": "현대오일뱅크(주)직영 동원주유소",
+    "bizno": "01712",
+    "address": "대전 동구  옥천로355-3 (삼정동,동원주유소)",
+    "category": "주유소"
+  },
+  {
+    "name": "킹덤",
+    "bizno": "01270",
+    "address": "대전 서구  문정로40 (탄방동,1,2층)",
+    "category": "뷔페.출장연회"
+  },
+  {
+    "name": "청해어가",
+    "bizno": "01270",
+    "address": "대전 서구  문정로40, 3층 (탄방동)",
+    "category": "일반음식점"
+  },
+  {
+    "name": "(주)에스엠넷 대전이데아주유소",
+    "bizno": "02145",
+    "address": "대전 대덕구  한밭대로1145 (중리동)",
+    "category": "주유소"
+  },
+  {
+    "name": "대전LPG충전소",
+    "bizno": "01744",
+    "address": "대전 대덕구  대화로50번길90 (대화동)",
+    "category": "주유소 (LPG)"
+  },
+  {
+    "name": "코끼리셀프주유소",
+    "bizno": "01898",
+    "address": "대전 서구  도산로446 (용문동)",
+    "category": "주유소"
+  },
+  {
+    "name": "공단LPG충전소",
+    "bizno": "00840",
+    "address": "대전 대덕구  대덕대로1408 (신일동)",
+    "category": "주유소 (LPG)"
+  },
+  {
+    "name": "서대전서비스 기아오토큐 (주)",
+    "bizno": "42607",
+    "address": "대전 서구  도안동로12번길26 (도안동,기아오토큐정비공장)",
+    "category": "자동차정비"
+  },
+  {
+    "name": "제일학원 대동2캠퍼스학원",
+    "bizno": "02243",
+    "address": "대전 동구  계족로167, 903호 (대동,대동클리닉)",
+    "category": "입시학원,보습학원"
+  },
+  {
+    "name": "(주)에이치씨인터내셔널",
+    "bizno": "08613",
+    "address": "대전 동구  물류로14번길32, 2동 (구도동)",
+    "category": "기타 식음료품"
+  },
+  {
+    "name": "(의)밝은마음의료재단 한가족매점",
+    "bizno": "00527",
+    "address": "대전 유성구  유성대로1422, 1층 (방현동)",
+    "category": "기타 종합소매점"
+  },
+  {
+    "name": "(주)티엔제이 대전복합터미널 트위",
+    "bizno": "02336",
+    "address": "대전 동구  동서대로1689, 1층 128호 이더블유 (용전동,대전복합터미널 서관)",
+    "category": "일반의류"
+  },
+  {
+    "name": "(주)크라센교육 대전",
+    "bizno": "02691",
+    "address": "대전 유성구  원신흥남로28번길88, 6층 (원신흥동)",
+    "category": "입시학원,보습학원"
+  },
+  {
+    "name": "폭스딥러닝학원",
+    "bizno": "02547",
+    "address": "대전 유성구  엑스포로123번길65-38, 205동 1층 113,114,115호 (도룡동)",
+    "category": "입시학원,보습학원"
+  },
+  {
+    "name": "(유)계룡유통",
+    "bizno": "47442",
+    "address": "대전 동구  산내로385 (하소동)",
+    "category": "기타 가정.주방용품"
+  },
+  {
+    "name": "판암IC LPG충전소",
+    "bizno": "02681",
+    "address": "대전 동구  옥천로309, 1층 (삼정동)",
+    "category": "주유소 (LPG)"
+  },
+  {
+    "name": "제면소의하루 대전어은본점",
+    "bizno": "02491",
+    "address": "대전 유성구  어은로58번길14, 1층 (어은동)",
+    "category": "일반음식점"
+  },
+  {
+    "name": "유성IC (메가허브점)",
+    "bizno": "69229",
+    "address": "대전 유성구  현충원로545 (장대동)",
+    "category": "주유소"
+  },
+  {
+    "name": "(유)용명에너지 신대전셀프주유소",
+    "bizno": "02526",
+    "address": "대전 서구  도산로213 (변동,현대오일뱅크)",
+    "category": "주유소"
+  },
+  {
+    "name": "영풍에너지(주)",
+    "bizno": "03025",
+    "address": "대전 대덕구  신탄진로584 (상서동)",
+    "category": "주유소"
+  },
+  {
+    "name": "오정동SM셀프주유소",
+    "bizno": "02752",
+    "address": "대전 대덕구  오정로123 (오정동)",
+    "category": "주유소"
+  },
+  {
+    "name": "대치원탑3관학원",
+    "bizno": "02720",
+    "address": "대전 서구  둔산남로101, 2층 (둔산동,성지빌딩)",
+    "category": "입시학원,보습학원"
+  },
+  {
+    "name": "귀빈식자재마트",
+    "bizno": "77010",
+    "address": "대전 서구  도마로33, 1층 (도마동)",
+    "category": "슈퍼마켓.마트"
+  },
+  {
+    "name": "(주)남강 중앙로셀프주유소",
+    "bizno": "02632",
+    "address": "대전 중구  중앙로64 (대흥동)",
+    "category": "주유소"
+  },
+  {
+    "name": "케이피에스 서대전아이씨 롯데마트 주유소",
+    "bizno": "02521",
+    "address": "대전 유성구  유성대로26-37 (원내동)",
+    "category": "주유소"
+  },
+  {
+    "name": "(주)케이바이오컴퍼니 대전지점",
+    "bizno": "02672",
+    "address": "대전 유성구  죽동로279번길21, 204호 (죽동)",
+    "category": "기타 약품.의료기기"
+  },
+  {
+    "name": "(주)제이에이치대성신연금지점",
+    "bizno": "03025",
+    "address": "대전 유성구  북유성대로155 (지족동)",
+    "category": "주유소"
+  },
+  {
+    "name": "에스케이가스 대진충전소",
+    "bizno": "01417",
+    "address": "대전 중구  대전천서로755 (중촌동)",
+    "category": "주유소 (LPG)"
+  },
+  {
+    "name": "에스케이 유성충전소",
+    "bizno": "00543",
+    "address": "대전 유성구  현충원로168 (갑동)",
+    "category": "주유소 (LPG)"
+  },
+  {
+    "name": "아름다운가게 대전도안점",
+    "bizno": "00624",
+    "address": "대전 유성구  상대동로2번길14, 1층 101호 (상대동)",
+    "category": "중고품 판매점"
+  },
+  {
+    "name": "행복에너지충전소",
+    "bizno": "03254",
+    "address": "대전 대덕구  신탄진로71 (연축동)",
+    "category": "주유소 (LPG)"
+  },
+  {
+    "name": "태평소국밥",
+    "bizno": "03264",
+    "address": "대전 유성구  온천동로65번길50, 지상1층 (봉명동)",
+    "category": "일반음식점"
+  },
+  {
+    "name": "판암하늘셀프주유소",
+    "bizno": "96055",
+    "address": "대전 동구  옥천로81, 옥천로77 (판암동,청성조경)",
+    "category": "주유소"
+  },
+  {
+    "name": "(주)대종컴퍼니 유성지점",
+    "bizno": "02990",
+    "address": "대전 유성구  북유성대로93, 신관지하1층 (지족동,유성선병원)",
+    "category": "기타 약품.의료기기"
+  },
+  {
+    "name": "라마다호텔",
+    "bizno": "02588",
+    "address": "대전 유성구  계룡로127, 2층 (봉명동)",
+    "category": "호텔 (특급외)"
+  },
+  {
+    "name": "(주)비에디션 둔산점",
+    "bizno": "02495",
+    "address": "대전 서구  대덕대로220번길23 (둔산동)",
+    "category": "호텔 (특급외)"
+  },
+  {
+    "name": "정직한정육",
+    "bizno": "00749",
+    "address": "대전 서구  구봉로139 (관저동)",
+    "category": "축산물,정육점"
+  },
+  {
+    "name": "쌍촌본가",
+    "bizno": "02637",
+    "address": "대전 유성구  엑스포로244-5, 1,2층 (원촌동)",
+    "category": "일반음식점"
+  },
+  {
+    "name": "코뿔소이비인후과",
+    "bizno": "01564",
+    "address": "대전 서구  계룡로599, 501,502,503,504호 (탄방동)",
+    "category": "이비인후과"
+  },
+  {
+    "name": "파이널나인 대전둔산점",
+    "bizno": "02116",
+    "address": "대전 서구  대덕대로185번길22, 3층 302호 (둔산동)",
+    "category": "일반음식점"
+  },
+  {
+    "name": "코자자",
+    "bizno": "00918",
+    "address": "대전 중구  유천로17번안길36 (유천동)",
+    "category": "기타 숙박업소"
+  },
+  {
+    "name": "(주)명품축산",
+    "bizno": "03061",
+    "address": "대전 동구  용운로56, 1층 (용운동)",
+    "category": "축산물,정육점"
+  },
+  {
+    "name": "우성식자재마트 정림지점",
+    "bizno": "02445",
+    "address": "대전 서구  정림로55, 상가동 지하층 1호 (정림동,우성아파트1차)",
+    "category": "슈퍼마켓.마트"
+  },
+  {
+    "name": "방가방가노래연습장",
+    "bizno": "00794",
+    "address": "대전 동구  동서대로1676 (성남동)",
+    "category": "노래방"
+  },
+  {
+    "name": "바른치킨 둔산점",
+    "bizno": "01671",
+    "address": "대전 서구  둔산남로179번길17, 1층 (둔산동,1층일부)",
+    "category": "치킨전문점"
+  },
+  {
+    "name": "그릭오 충남대점",
+    "bizno": "01678",
+    "address": "대전 유성구  궁동로18번길21 (궁동)",
+    "category": "일반음식점"
+  },
+  {
+    "name": "(주)대원상사",
+    "bizno": "03138",
+    "address": "대전 서구  계백로1315, 근린생활 수리점 중 동측 2BAY (정림동)",
+    "category": "차량부품.용품"
+  },
+  {
+    "name": "고속가스충전소",
+    "bizno": "00602",
+    "address": "대전 동구  동서대로1660 (성남동)",
+    "category": "주유소 (LPG)"
+  },
+  {
+    "name": "청춘 문방구",
+    "bizno": "02729",
+    "address": "대전 중구  계백로1565번길45, 1층 (유천동)",
+    "category": "일반음식점"
+  },
+  {
+    "name": "위성주유소",
+    "bizno": "01432",
+    "address": "대전 유성구  현충원로489 (장대동)",
+    "category": "주유소"
+  },
+  {
+    "name": "한아름약국",
+    "bizno": "01820",
+    "address": "대전 대덕구  계족산로1, 1층 (중리동)",
+    "category": "약국"
+  },
+  {
+    "name": "죠스떡볶이 대전원내점",
+    "bizno": "00736",
+    "address": "대전 유성구  원내로38, 103호 (원내동,원내코아)",
+    "category": "일반음식점"
+  },
+  {
+    "name": "세겹식당 봉명점",
+    "bizno": "93204",
+    "address": "대전 유성구  온천북로13번길21, 1층 114호 (봉명동)",
+    "category": "일반음식점"
+  },
+  {
+    "name": "아원주유소",
+    "bizno": "02738",
+    "address": "대전 동구  계족로326 (성남동)",
+    "category": "주유소"
+  },
+  {
+    "name": "중도매인30번",
+    "bizno": "69550",
+    "address": "대전 대덕구 오정동705 (농협채소)",
+    "category": "농산물,청과물"
+  },
+  {
+    "name": "대덕주유소",
+    "bizno": "00623",
+    "address": "대전 대덕구  동서대로1811 (송촌동)",
+    "category": "주유소"
+  },
+  {
+    "name": "미트클럽스토어(주)",
+    "bizno": "02646",
+    "address": "대전 동구  동서대로1692번길8, 1,2층 (성남동)",
+    "category": "축산물,정육점"
+  },
+  {
+    "name": "미트클럽스토어 지족점",
+    "bizno": "02646",
+    "address": "대전 유성구  지족동로176, 주1동 지상1층 (지족동)",
+    "category": "축산물,정육점"
+  },
+  {
+    "name": "엠마트",
+    "bizno": "02668",
+    "address": "대전 유성구  은구비서로38 (지족동)",
+    "category": "슈퍼마켓.마트"
+  },
+  {
+    "name": "야호펫",
+    "bizno": "98445",
+    "address": "대전 유성구  지족로351, 102호 (지족동)",
+    "category": "편의점"
+  },
+  {
+    "name": "지에스25 열매7단지점",
+    "bizno": "01247",
+    "address": "대전 유성구  은구비서로9-1, 1층 (지족동)",
+    "category": "편의점"
+  },
+  {
+    "name": "대선칼국수",
+    "bizno": "00331",
+    "address": "대전 서구  구봉로131번길37, 2층 204호 (관저동,마치3)",
+    "category": "일반음식점"
+  },
+  {
+    "name": "엔에프케이(NFK) 대전",
+    "bizno": "02772",
+    "address": "대전 유성구 대학로82, 4층 402,403호-139 (궁동)",
+    "category": "인터넷상거래"
+  },
+  {
+    "name": "아이원약국",
+    "bizno": "01067",
+    "address": "대전 동구  옥천로153, 1층 101,102호 (판암동)",
+    "category": "약국"
+  },
+  {
+    "name": "(주)선진냉동식품",
+    "bizno": "03058",
+    "address": "대전 대덕구  오정로108 (오정동)",
+    "category": "수산물,건어물"
+  },
+  {
+    "name": "씨엘로",
+    "bizno": "88625",
+    "address": "대전 서구  계룡로676, 1층 일부호 (용문동)",
+    "category": "커피전문점"
+  },
+  {
+    "name": "헬스보이짐 테크노밸리점",
+    "bizno": "63330",
+    "address": "대전 유성구  테크노중앙로54, 8층 (관평동)",
+    "category": "기타 취미.레저.스포츠"
+  },
+  {
+    "name": "대전보람요양병원",
+    "bizno": "01431",
+    "address": "대전 중구  인창로33 (문창동)",
+    "category": "요양병원"
+  },
+  {
+    "name": "한숲정우마트(주)",
+    "bizno": "02784",
+    "address": "대전 대덕구  계족로489번길80, 1층 (중리동)",
+    "category": "슈퍼마켓.마트"
+  },
+  {
+    "name": "중도매인10번",
+    "bizno": "86765",
+    "address": "대전 유성구  노은동로33 (노은동)",
+    "category": "농산물,청과물"
+  },
+  {
+    "name": "위위필라테스 유성점",
+    "bizno": "01921",
+    "address": "대전 유성구  계룡로119, NC유성점 10층일부 (봉명동)",
+    "category": "기타 교육.교습.학원"
+  },
+  {
+    "name": "청와대앤시온성",
+    "bizno": "01801",
+    "address": "대전 중구  보문산로56-1, 1층 (산성동)",
+    "category": "중식전문점"
+  },
+  {
+    "name": "소플러스 서대전점",
+    "bizno": "00914",
+    "address": "대전 서구  도안대로83 (관저동)",
+    "category": "일반음식점"
+  },
+  {
+    "name": "(주)파나마",
+    "bizno": "01021",
+    "address": "대전 동구  옥천로195 (판암동)",
+    "category": "요양.보육.복지시설"
+  },
+  {
+    "name": "대성주유소",
+    "bizno": "00997",
+    "address": "대전 대덕구  덕암로219 (덕암동)",
+    "category": "주유소"
+  },
+  {
+    "name": "오복농산(농협290번)",
+    "bizno": "01886",
+    "address": "대전 대덕구  한밭대로987 (오정동,농수산물도매시장)",
+    "category": "농산물,청과물"
+  },
+  {
+    "name": "한국타이어 유성대로점(주)",
+    "bizno": "02203",
+    "address": "대전 유성구  유성대로580-14 (상대동,한국타이어 티스테이션 유성대로점)",
+    "category": "타이어 판매점"
+  },
+  {
+    "name": "고래한방병원",
+    "bizno": "01887",
+    "address": "대전 서구  계백로993, 4,5층 (관저동)",
+    "category": "한방병원"
+  },
+  {
+    "name": "후루루탕탕",
+    "bizno": "60647",
+    "address": "대전 서구  둔산로34, 씨엔씨타워 1층 105호 (둔산동)",
+    "category": "일반음식점"
+  },
+  {
+    "name": "(주)바맘",
+    "bizno": "02466",
+    "address": "대전 유성구 문지로319-16, 102호 (문지동)",
+    "category": "인터넷상거래"
+  },
+  {
+    "name": "대전본점 맛찬들왕소금구이",
+    "bizno": "00802",
+    "address": "대전 서구  계룡로398, 가동 1층 A101호 (갈마동,해상수산)",
+    "category": "일반음식점"
+  },
+  {
+    "name": "유앤아이의원 대전점",
+    "bizno": "00372",
+    "address": "대전 서구  대덕대로189, 5층,6층 (둔산동)",
+    "category": "피부과"
+  },
+  {
+    "name": "카페.오름 11 2호점",
+    "bizno": "90231",
+    "address": "대전 서구  둔산중로108, 1층 일부호 (둔산동)",
+    "category": "커피전문점"
+  },
+  {
+    "name": "(주) 뉴월드에너지",
+    "bizno": "02959",
+    "address": "대전 서구  배재로205 (도마동)",
+    "category": "주유소"
+  },
+  {
+    "name": "문창동소머리국밥",
+    "bizno": "00800",
+    "address": "대전 중구  충무로151, 1층 (문창동)",
+    "category": "일반음식점"
+  },
+  {
+    "name": "테크노더브레인코어학원",
+    "bizno": "01726",
+    "address": "대전 유성구  테크노4로119, 202호 (관평동,리치스카이타워)",
+    "category": "입시학원,보습학원"
+  },
+  {
+    "name": "더브레인코어",
+    "bizno": "01488",
+    "address": "대전 서구  문예로39, B-102호 (둔산동,남전빌딩)",
+    "category": "서적"
+  },
+  {
+    "name": "수상한과일가게 (전민동점)",
+    "bizno": "00650",
+    "address": "대전 유성구  유성대로1748-1 (전민동)",
+    "category": "농산물,청과물"
+  },
+  {
+    "name": "(주)무지개할인마트",
+    "bizno": "02985",
+    "address": "대전 중구  태평로71, 지하1층 비114호 (태평동,삼부프라자)",
+    "category": "슈퍼마켓.마트"
+  },
+  {
+    "name": "사계절마트",
+    "bizno": "00705",
+    "address": "대전 서구  청사로70, 상가동 지하층 1,2호 (월평동)",
+    "category": "슈퍼마켓.마트"
+  },
+  {
+    "name": "대청얼큰오징어찌개",
+    "bizno": "01220",
+    "address": "대전 유성구  은구비남로33번길13-38, 1층 (지족동,필연빌딩)",
+    "category": "일반음식점"
+  },
+  {
+    "name": "(주)드래곤타이어 테크노관평점",
+    "bizno": "02477",
+    "address": "대전 유성구  대덕대로1031 (덕진동)",
+    "category": "타이어 판매점"
+  },
+  {
+    "name": "중경한방병원",
+    "bizno": "01628",
+    "address": "대전 서구  도산로397 (탄방동)",
+    "category": "한방병원"
+  },
+  {
+    "name": "밴스의원 대전",
+    "bizno": "09444",
+    "address": "대전 서구  대덕대로220번길17 (둔산동)",
+    "category": "피부과"
+  },
+  {
+    "name": "(주)대주일일구",
+    "bizno": "16941",
+    "address": "대전 동구  태전로14 (중동)",
+    "category": "기타 건축자재"
+  },
+  {
+    "name": "파머스마켓베지래빗804프리미엄센터",
+    "bizno": "02675",
+    "address": "대전 유성구  아리랑로18, 1층 (원촌동)",
+    "category": "농산물,청과물"
+  },
+  {
+    "name": "스터디라운지 청명",
+    "bizno": "38509",
+    "address": "대전 중구  보문산로149, 1층 (문화동)",
+    "category": "기타 교육.교습.학원"
+  },
+  {
+    "name": "오월드주유소",
+    "bizno": "01902",
+    "address": "대전 중구  대둔산로359, 1층 (사정동)",
+    "category": "주유소"
+  },
+  {
+    "name": "(주) 한국식자재유통",
+    "bizno": "03014",
+    "address": "대전 중구  대종로316번길19, 1층 남대전종합시장아이비",
+    "category": "슈퍼마켓.마트"
+  },
+  {
+    "name": "은빛주유소",
+    "bizno": "01326",
+    "address": "대전 대덕구  아리랑로70 (읍내동)",
+    "category": "주유소"
+  },
+  {
+    "name": "은혜로약국",
+    "bizno": "01588",
+    "address": "대전 중구  계룡로920번길29, 1동 102호 (대사동)",
+    "category": "약국"
+  },
+  {
+    "name": "감자정육점 관평점",
+    "bizno": "02779",
+    "address": "대전 유성구  관평2로22, 1층 103호,104호,105호 (관평동)",
+    "category": "축산물,정육점"
+  },
+  {
+    "name": "도안양영아카데미학원",
+    "bizno": "01989",
+    "address": "대전 유성구  계룡로132번길10, 308호 (봉명동,도안센트럴프라자)",
+    "category": "입시학원,보습학원"
+  },
+  {
+    "name": "별리달리 카이스트",
+    "bizno": "01989",
+    "address": "대전 유성구  대학로291, (C-5)학생회관및식당 지상1층 (구성동)",
+    "category": "일반음식점"
+  },
+  {
+    "name": "(주)외식",
+    "bizno": "02584",
+    "address": "대전 동구  은어송로23, 1층 (가오동)",
+    "category": "일반음식점"
+  },
+  {
+    "name": "(주)울엄마푸드 울엄마해장 대전직영점",
+    "bizno": "02809",
+    "address": "대전 중구  대종로79-1, 1층 (옥계동)",
+    "category": "일반음식점"
+  },
+  {
+    "name": "명인요양병원",
+    "bizno": "01700",
+    "address": "대전 동구  산내로1287번길71-14 (낭월동,산내효요양병원)",
+    "category": "요양병원"
+  },
+  {
+    "name": "탑마트용운점",
+    "bizno": "01083",
+    "address": "대전 동구  동부로167, 지하1층 (용운동,용운빌딩)",
+    "category": "슈퍼마켓.마트"
+  },
+  {
+    "name": "관저더브레인코어학원",
+    "bizno": "48095",
+    "address": "대전 서구  관저동로88, 501호 (관저동,관저빌딩)",
+    "category": "입시학원,보습학원"
+  },
+  {
+    "name": "굿모닝주유소",
+    "bizno": "00667",
+    "address": "대전 서구  계백로1376 (도마동)",
+    "category": "주유소"
+  },
+  {
+    "name": "서정엘피지충전소",
+    "bizno": "02911",
+    "address": "대전 서구  계백로1332 (정림동)",
+    "category": "주유소 (LPG)"
+  },
+  {
+    "name": "제이마트 자양",
+    "bizno": "02728",
+    "address": "대전 동구  백룡로57번길160, 1층 (자양동)",
+    "category": "슈퍼마켓.마트"
+  },
+  {
+    "name": "(주)에이치티에프",
+    "bizno": "03251",
+    "address": "대전 중구  문화로279, 301호 (대사동)",
+    "category": "의약품판매"
+  },
+  {
+    "name": "(주)외식",
+    "bizno": "02414",
+    "address": "대전 동구  산내로1257번길104, 1층 (낭월동)",
+    "category": "일반음식점"
+  },
+  {
+    "name": "(주)찬장 관저점",
+    "bizno": "02594",
+    "address": "대전 서구  구봉로137, 1층 105호 (관저동)",
+    "category": "기타 식음료품"
+  },
+  {
+    "name": "이김병원",
+    "bizno": "01759",
+    "address": "대전 서구  계백로993, 601호~801호 (관저동)",
+    "category": "신경정신과"
+  },
+  {
+    "name": "(주)24시전주명가콩나물국밥대전유성점",
+    "bizno": "03492",
+    "address": "대전 유성구  계룡로105, 1층 102호 (봉명동)",
+    "category": "일반음식점"
+  },
+  {
+    "name": "비에이의원(BA의원)",
+    "bizno": "02238",
+    "address": "대전 서구  대덕대로226, 4층404호,405호,406호,407호 (둔산동)",
+    "category": "피부과"
+  },
+  {
+    "name": "베니스 약국",
+    "bizno": "01692",
+    "address": "대전 대덕구  계족로538, 101호 (중리동)",
+    "category": "약국"
+  },
+  {
+    "name": "홈 마트",
+    "bizno": "02597",
+    "address": "대전 유성구  지족로148번길15 (지족동)",
+    "category": "슈퍼마켓.마트"
+  },
+  {
+    "name": "수상한 과일가게(신성동점)",
+    "bizno": "02024",
+    "address": "대전 유성구  신성로72번길59, 1층 101호 (신성동)",
+    "category": "농산물,청과물"
+  },
+  {
+    "name": "(주)감자정육점관저",
+    "bizno": "03728",
+    "address": "대전 서구  구봉로125, 107호, 108호 (관저동)",
+    "category": "축산물,정육점"
+  },
+  {
+    "name": "(주)감자정육점 월평",
+    "bizno": "03523",
+    "address": "대전 서구  청사서로34, 1층 (월평동)",
+    "category": "축산물,정육점"
+  },
+  {
+    "name": "수상한과일가게(관평동점)",
+    "bizno": "02224",
+    "address": "대전 유성구  관평2로32-1, 1층 105호 (관평동,엔젤빌딩)",
+    "category": "농산물,청과물"
+  },
+  {
+    "name": "베지래빗804골든필드",
+    "bizno": "02989",
+    "address": "대전 유성구  박산로140번길190 (구암동)",
+    "category": "슈퍼마켓.마트"
+  },
+  {
+    "name": "씨유(CU)대전드림파크점",
+    "bizno": "03685",
+    "address": "대전 중구  대종로360 (부사동)",
+    "category": "편의점"
+  },
+  {
+    "name": "역전뜨끈이 뼈구이",
+    "bizno": "03388",
+    "address": "대전 동구  대전로825 (정동)",
+    "category": "일반음식점"
+  },
+  {
+    "name": "(학) DSG 아카데미",
+    "bizno": "03708",
+    "address": "대전 유성구  아리랑로24 (원촌동)",
+    "category": "골프연습장"
+  },
+  {
+    "name": "판암매일시장(성남점)",
+    "bizno": "02327",
+    "address": "대전 동구  우암로159, 103호 (성남동,지앤지빌딩)",
+    "category": "농산물,청과물"
+  },
+  {
+    "name": "다온 식자재마트",
+    "bizno": "02474",
+    "address": "대전 대덕구  덕암로181번길1 (덕암동)",
+    "category": "슈퍼마켓.마트"
+  },
+  {
+    "name": "서핑라이더 대전",
+    "bizno": "02301",
+    "address": "대전 유성구  반석로150 (반석동)",
+    "category": "기타 취미.레저.스포츠"
+  },
+  {
+    "name": "씨유(CU)대덕대생활관점",
+    "bizno": "02730",
+    "address": "대전 유성구  가정북로68, 생활관 (장동,대덕대학교)",
+    "category": "편의점"
+  },
+  {
+    "name": "씨유(CU)대덕대카페테리아점",
+    "bizno": "02928",
+    "address": "대전 유성구  가정북로68, 1층 (장동)",
+    "category": "편의점"
+  },
+  {
+    "name": "을지우리약국",
+    "bizno": "02768",
+    "address": "대전 서구  대덕대로242번길48, 1층 (둔산동)",
+    "category": "약국"
+  },
+  {
+    "name": "첨단셀프주유소",
+    "bizno": "02754",
+    "address": "대전 유성구  가정로27 (신성동)",
+    "category": "주유소"
+  },
+  {
+    "name": "샤브올데이 대전갈마점",
+    "bizno": "02584",
+    "address": "대전 서구  갈마로10 (갈마동)",
+    "category": "일반음식점"
+  },
+  {
+    "name": "(주)24시전주명가콩나물국밥가수원점",
+    "bizno": "03095",
+    "address": "대전 서구  계백로1172, 1층 (가수원동)",
+    "category": "일반음식점"
+  },
+  {
+    "name": "(주)공감메디칼",
+    "bizno": "03365",
+    "address": "대전 동구  물류로13번길25, 2층 208호 (구도동)",
+    "category": "의약품판매"
+  },
+  {
+    "name": "(주)삼성빅마트",
+    "bizno": "03278",
+    "address": "대전 동구  태전로126번길5 (삼성동)",
+    "category": "슈퍼마켓.마트"
+  },
+  {
+    "name": "이본가",
+    "bizno": "01252",
+    "address": "대전 동구  옥천로116, 1층 (판암동)",
+    "category": "일반음식점"
+  },
+  {
+    "name": "드래곤타이어 유성봉명점",
+    "bizno": "02728",
+    "address": "대전 유성구  온천동로5 (봉명동)",
+    "category": "타이어 판매점"
+  },
+  {
+    "name": "본투비 내과의원(Borntobe medical center)",
+    "bizno": "69717",
+    "address": "대전 중구  계룡로809, 2층3층 (용두동)",
+    "category": "내과"
+  },
+  {
+    "name": "디바식당",
+    "bizno": "01738",
+    "address": "대전 대덕구  송촌북로12번길13, 1층 (송촌동)",
+    "category": "일반음식점"
+  },
+  {
+    "name": "(주)찰만디제이",
+    "bizno": "03396",
+    "address": "대전 서구  계룡로338, 1층 (갈마동)",
+    "category": "일반음식점"
+  },
+  {
+    "name": "안젤라약국",
+    "bizno": "01170",
+    "address": "대전 중구  대흥로66번길36, 1층 (대흥동)",
+    "category": "약국"
+  },
+  {
+    "name": "오백국수 중리점",
+    "bizno": "72566",
+    "address": "대전 대덕구  중리로63번길4, 1층 (중리동)",
+    "category": "일반음식점"
+  },
+  {
+    "name": "(주) 세종에프앤디",
+    "bizno": "01430",
+    "address": "대전 동구  세천공원로35번길53 (세천동)",
+    "category": "기타 식음료품"
+  },
+  {
+    "name": "오백국수 법동점",
+    "bizno": "90470",
+    "address": "대전 대덕구  계족산로17번길115, 1층 (법동)",
+    "category": "일반음식점"
+  },
+  {
+    "name": "(주)문해전교육",
+    "bizno": "02872",
+    "address": "대전 서구  둔산남로96, 4층 (탄방동)",
+    "category": "입시학원,보습학원"
+  },
+  {
+    "name": "하프클리닉의원 대전점",
+    "bizno": "01651",
+    "address": "대전 서구  대덕대로179, 301호 (둔산동,엠제이피부과굿모닝어학원)",
+    "category": "성형외과"
+  },
+  {
+    "name": "아쿠아선사수영장",
+    "bizno": "01654",
+    "address": "대전 서구  청사서로46, 지하층 (월평동)",
+    "category": "기타 취미.레저.스포츠"
+  },
+  {
+    "name": "부산갈매기 대전봉명점",
+    "bizno": "02545",
+    "address": "대전 유성구  온천북로21, 1층 (봉명동)",
+    "category": "일반음식점"
+  },
+  {
+    "name": "버프(Buff)",
+    "bizno": "03011",
+    "address": "대전 유성구  엑스포로448, 중앙상가동 1층 105-1호(전민동, 엑스포아파트)",
+    "category": "기타 식음료품"
+  },
+  {
+    "name": "(주)블루포인트파트너스",
+    "bizno": "02422",
+    "address": "대전 유성구  어은로52번길30, 1층 (어은동)",
+    "category": "커피전문점"
+  },
+  {
+    "name": "다사랑온누리약국",
+    "bizno": "01676",
+    "address": "대전 유성구  반석로28, 103호 (반석동,쎈타프라자1)",
+    "category": "약국"
+  },
+  {
+    "name": "계란집",
+    "bizno": "01223",
+    "address": "대전 서구  둔산로14, 1동 1층 103호 (둔산동,그린코아)",
+    "category": "축산물,정육점"
+  },
+  {
+    "name": "뉴드림마트",
+    "bizno": "02259",
+    "address": "대전 유성구  구즉로58번길33 (송강동)",
+    "category": "슈퍼마켓.마트"
+  },
+  {
+    "name": "세븐일레븐 대전괴정로점",
+    "bizno": "02721",
+    "address": "대전 서구  갈마로181 (괴정동)",
+    "category": "편의점"
+  },
+  {
+    "name": "뉴진성형외과",
+    "bizno": "00907",
+    "address": "대전 서구  대덕대로189, 7층 (둔산동)",
+    "category": "성형외과"
+  },
+  {
+    "name": "든든병원",
+    "bizno": "01483",
+    "address": "대전 유성구  계백로927, 1,2,3층 (원내동,코젤랜드)",
+    "category": "정형외과"
+  },
+  {
+    "name": "(주)대창종합상사",
+    "bizno": "03066",
+    "address": "대전 중구  유등천동로324번길16 (산성동)",
+    "category": "차량부품.용품"
+  },
+  {
+    "name": "(주)행복가득셀프",
+    "bizno": "03543",
+    "address": "대전 유성구  대덕대로887, 행복가득셀프주유소 (화암동)",
+    "category": "주유소"
+  },
+  {
+    "name": "바로 본 병원",
+    "bizno": "02017",
+    "address": "대전 동구  동서대로1719 (용전동,바로본병원)",
+    "category": "정형외과"
+  },
+  {
+    "name": "캘리포니아베이커리 목동선병원점",
+    "bizno": "03178",
+    "address": "대전 중구  목중로29, 동관 1층 일부 (목동)",
+    "category": "제과.제빵"
+  },
+  {
+    "name": "헬스보이짐 필라걸 둔산점",
+    "bizno": "02949",
+    "address": "대전 서구  대덕대로226, 2층 (둔산동)",
+    "category": "기타 취미.레저.스포츠"
+  },
+  {
+    "name": "(주) 기채움의료기",
+    "bizno": "01403",
+    "address": "대전 대덕구  상서로20, 2동 (상서동)",
+    "category": "가구판매점"
+  },
+  {
+    "name": "씨유(CU)KH둔산주유소점",
+    "bizno": "35241",
+    "address": "대전 서구  둔산로139 (둔산동)",
+    "category": "편의점"
+  },
+  {
+    "name": "KH에너지(주)직영 하이웨이주유소",
+    "bizno": "35241",
+    "address": "대전 유성구  현충원로531, 1층 (장대동)",
+    "category": "주유소"
+  },
+  {
+    "name": "KH에너지(주)직영 둔산주유소",
+    "bizno": "35241",
+    "address": "대전 서구  둔산로139 (둔산동)",
+    "category": "주유소"
+  },
+  {
+    "name": "케이에이치(KH)에너지(주)직영태양주유소",
+    "bizno": "35241",
+    "address": "대전 동구  한밭대로1258 (용전동)",
+    "category": "주유소"
+  },
+  {
+    "name": "건양강남약국",
+    "bizno": "01700",
+    "address": "대전 서구  관저동로164, 1층 (관저동)",
+    "category": "약국"
+  },
+  {
+    "name": "장원갑칼국수 대전유성점",
+    "bizno": "01654",
+    "address": "대전 유성구  현충원로288, 1층 (덕명동)",
+    "category": "일반음식점"
+  },
+  {
+    "name": "라이프이즈굿",
+    "bizno": "02132",
+    "address": "대전 서구  둔산남로9번길53, 1층 (둔산동)",
+    "category": "서양식전문점"
+  },
+  {
+    "name": "정드림흑염소 대전가수원점",
+    "bizno": "03050",
+    "address": "대전 서구  계백로1172, 1층 (가수원동)",
+    "category": "일반음식점"
+  },
+  {
+    "name": "캘리포니아베이커리 유성선병원점",
+    "bizno": "02633",
+    "address": "대전 유성구  북유성대로93, H동 지하1층 일부호 (지족동,유성선병원)",
+    "category": "커피전문점"
+  },
+  {
+    "name": "(주)자연드림 대전둔산점",
+    "bizno": "02978",
+    "address": "대전 서구  문예로7, 101호,102호 (탄방동)",
+    "category": "슈퍼마켓.마트"
+  },
+  {
+    "name": "(주)자연드림 대전반석점",
+    "bizno": "03311",
+    "address": "대전 유성구  지족로359, 1층,2층일부 (지족동)",
+    "category": "슈퍼마켓.마트"
+  },
+  {
+    "name": "의료법인 지아의료재단",
+    "bizno": "00480",
+    "address": "대전 동구  동부로150 (용운동)",
+    "category": "요양병원"
+  },
+  {
+    "name": "혜성교육(주)",
+    "bizno": "03648",
+    "address": "대전 서구  둔산남로99, 301호,302호 (둔산동)",
+    "category": "입시학원,보습학원"
+  },
+  {
+    "name": "더브코풀스토리학원",
+    "bizno": "02359",
+    "address": "대전 서구  둔산남로108, 5층 (탄방동)",
+    "category": "입시학원,보습학원"
+  },
+  {
+    "name": "(주)태평양수산",
+    "bizno": "02756",
+    "address": "대전 대덕구  한밭대로972번길11, 1층 (오정동)",
+    "category": "수산물,건어물"
+  },
+  {
+    "name": "35수산",
+    "bizno": "02064",
+    "address": "대전 동구  대전로791번길19, 지하와1층전부 (중동)",
+    "category": "수산물,건어물"
+  },
+  {
+    "name": "(주)비에디션매니지먼트 호텔디에디션",
+    "bizno": "02279",
+    "address": "대전 서구  둔산남로91번길13, 호텔디에디션 (둔산동)",
+    "category": "호텔 (특급외)"
+  },
+  {
+    "name": "꿈심당호두",
+    "bizno": "87003",
+    "address": "대전 서구  둔산로241, 상가 1층 101호 (둔산동,보라아파트)",
+    "category": "일반음식점"
+  },
+  {
+    "name": "(주)에이포유메디칼",
+    "bizno": "03034",
+    "address": "대전 유성구  온천동로65번길39, 114호 (봉명동,노블레스투)",
+    "category": "의약품판매"
+  },
+  {
+    "name": "더큰식탁카이스트점",
+    "bizno": "50741",
+    "address": "대전 유성구  대학로291, N-11동 지상1층C호 (구성동,C-5학생회관)",
+    "category": "일반음식점"
+  },
+  {
+    "name": "일품대패",
+    "bizno": "02632",
+    "address": "대전 서구  도안남로128, 1층 (관저동)",
+    "category": "일반음식점"
+  },
+  {
+    "name": "동일석유 (주) 대전주유소",
+    "bizno": "03125",
+    "address": "대전 동구  계족로436 (용전동)",
+    "category": "주유소"
+  },
+  {
+    "name": "지에스칼텍스(주)현암주유소",
+    "bizno": "02222",
+    "address": "대전 동구  동서대로1494 (삼성동)",
+    "category": "주유소"
+  },
+  {
+    "name": "우리셋셀프주유소",
+    "bizno": "03928",
+    "address": "대전 중구  대둔산로150 (안영동)",
+    "category": "주유소"
+  },
+  {
+    "name": "선인에너지(주) 강변주유소",
+    "bizno": "02249",
+    "address": "대전 유성구  엑스포로293 (원촌동)",
+    "category": "주유소"
+  },
+  {
+    "name": "남선석유(주)계백셀프주유소",
+    "bizno": "60015",
+    "address": "대전 서구  계백로1327 (정림동)",
+    "category": "주유소"
+  },
+  {
+    "name": "지에스칼텍스(주)구봉산셀프주유소",
+    "bizno": "02342",
+    "address": "대전 서구  구봉로208 (관저동,오일앤워시)",
+    "category": "주유소"
+  },
+  {
+    "name": "세븐일레븐대전리빙포레점",
+    "bizno": "02691",
+    "address": "대전 유성구  학하중앙로99, 제315동 (상가동)106,107호 (계산동)",
+    "category": "편의점"
+  },
+  {
+    "name": "서구커피계룡사옥점",
+    "bizno": "02383",
+    "address": "대전 서구  문정로48번길48, 1층 101호 (탄방동)",
+    "category": "커피전문점"
+  },
+  {
+    "name": "에이치디현대오일뱅크 (주)직영대동현대셀프주유소",
+    "bizno": "02195",
+    "address": "대전 동구  계족로126 (대동)",
+    "category": "주유소"
+  },
+  {
+    "name": "세븐일레븐 대전갈마타운점",
+    "bizno": "02933",
+    "address": "대전 서구  대덕대로168번길58, 1층 일부 (갈마동)",
+    "category": "편의점"
+  },
+  {
+    "name": "더벤티 대전은행점",
+    "bizno": "00122",
+    "address": "대전 중구  중앙로164번길35, 1층 (은행동)",
+    "category": "커피전문점"
+  },
+  {
+    "name": "대양석유(주)엑스포주유소",
+    "bizno": "18078",
+    "address": "대전 유성구  대덕대로542 (도룡동)",
+    "category": "주유소"
+  },
+  {
+    "name": "세븐일레븐 유성장대인산점",
+    "bizno": "27959",
+    "address": "대전 유성구  문화원로47, 1층 (궁동)",
+    "category": "편의점"
+  },
+  {
+    "name": "명륜진사갈비 대전중촌점",
+    "bizno": "02591",
+    "address": "대전 중구  동서대로1463, 1, 2층 (중촌동)",
+    "category": "일반음식점"
+  },
+  {
+    "name": "(주)코리아세븐 대전송촌행복점",
+    "bizno": "05342",
+    "address": "대전 대덕구  동춘당로15번길68 (송촌동)",
+    "category": "편의점"
+  },
+  {
+    "name": "(주)코리아세븐 뉴유성선병원점",
+    "bizno": "03023",
+    "address": "대전 유성구  북유성대로93, H동 지하1층 (지족동,유성선병원)",
+    "category": "편의점"
+  },
+  {
+    "name": "(주)코리아세븐 New Wave 대전둔산점",
+    "bizno": "03008",
+    "address": "대전 서구  둔지로17, 1층 (둔산동)",
+    "category": "편의점"
+  }
+];
+
+  // 엔터키 검색
+  document.getElementById('searchInput').addEventListener('keydown', e => {
+    if (e.key === 'Enter') doSearch();
+  });
+
+  function doSearch() {
+    const keyword = document.getElementById('searchInput').value.trim().toLowerCase();
+    const filtered = MERCHANT_DATA.filter(m =>
+      !keyword ||
+      m.name.toLowerCase().includes(keyword)
+    );
+    renderResults(filtered);
+  }
+
+  function resetSearch() {
+    document.getElementById('searchInput').value = '';
+    renderResults([]);
+    document.getElementById('countText').textContent = '0';
+  }
+
+  function renderResults(data) {
+    const tbody = document.getElementById('resultBody');
+    document.getElementById('countText').textContent = data.length.toLocaleString();
+
+    if (data.length === 0) {
+      tbody.innerHTML = '<tr><td colspan="3"><div class="empty-state"><p>검색 결과가 없습니다.<br/>다른 검색어를 입력해보세요.</p></div></td></tr>';
+      return;
+    }
+
+    tbody.innerHTML = data.map(m =>
+      '<tr>' +
+        '<td><span class="merchant-name">' + m.name + '</span></td>' +
+        '<td>' + m.bizno + '</td>' +
+        '<td>' + m.address + '</td>' +
+        '<td>' + m.category + '</td>' +
+      '</tr>'
+    ).join('');
+  }
+</script>
+</body>
+</html>
