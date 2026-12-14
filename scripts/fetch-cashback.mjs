@@ -68,10 +68,14 @@ const core = n => norm(n).replace(CORP, ' ').replace(BRANDS, ' ').replace(/직�
 const same = (a, b) => a === b || (Math.min(a.length, b.length) >= 3 && (a.includes(b) || b.includes(a)));
 const ours = ds.stations.map(s => ({ id: hashId(addrKey(s.addr)), addr: norm(s.addr), names: s.names, road: road(s.addr), cores: s.names.map(core) }));
 
+// 상호가 달라 자동 판정은 애매하지만 사용자가 같은 곳으로 보고 숨기기로 한 주소(도로명, 띄어쓰기 없이)
+const CONFIRMED_SAME = [
+  '대전중구보문산로353' // 도서관셀프주유소 = 공식 목록 '(주)퍼스트오일 직영 도서관주유소' (2026-12-14 사용자 선택)
+];
 const hidden = {}, check = [];
 for (const o of official) {
   const oc = core(o.name), at = ours.filter(s => s.road === road(o.address));
-  const hit = at.filter(s => s.cores.some(c => same(c, oc)));
+  const hit = at.filter(s => s.cores.some(c => same(c, oc)) || CONFIRMED_SAME.includes(s.road));
   for (const s of hit) (hidden[s.id] ||= { name: s.names[0], official: [] }).official.includes(o.name) || hidden[s.id].official.push(o.name);
   if (!hit.length && at.length) check.push({ official: o.name, address: norm(o.address), ours: at.map(s => ({ id: s.id, names: s.names })) });
 }

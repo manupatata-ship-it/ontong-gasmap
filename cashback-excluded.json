@@ -1,9 +1,9 @@
 {
- "updatedAt": "2026-12-14 14:28",
+ "updatedAt": "2026-12-14 15:31",
  "source": "https://cdn.nmcs.co.kr/zdata/merchant/20260331/daejeon_market_list.html",
  "listFolder": "20260331",
  "officialStations": 148,
- "count": 140,
+ "count": 141,
  "ids": [
   "s101i1qd",
   "s110hnor",
@@ -64,6 +64,7 @@
   "s1lrr7mo",
   "s1lst8x",
   "s1mavl89",
+  "s1nmufej",
   "s1otmjwj",
   "s1pjj4wy",
   "s1qviuiz",
@@ -193,6 +194,12 @@
    "name": "일등주유소",
    "official": [
     "일등주유소"
+   ]
+  },
+  "s1nmufej": {
+   "name": "도서관셀프주유소",
+   "official": [
+    "(주)퍼스트오일 직영 도서관주유소"
    ]
   },
   "s1mavl89": {
@@ -990,18 +997,5 @@
    ]
   }
  },
- "check": [
-  {
-   "official": "(주)퍼스트오일 직영 도서관주유소",
-   "address": "대전 중구 보문산로353 (문화동)",
-   "ours": [
-    {
-     "id": "s1nmufej",
-     "names": [
-      "도서관셀프주유소"
-     ]
-    }
-   ]
-  }
- ]
+ "check": []
 }
