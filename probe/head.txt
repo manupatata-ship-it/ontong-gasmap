@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>대전사랑카드 가맹점 검색</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --green: #009B48;
+      --green-light: #e8fde7;
+      --gray-bg: #f5f6f8;
+      --gray-border: #e2e5ea;
+      --gray-text: #6b7280;
+      --dark: #1a1d23;
+      --white: #ffffff;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Noto Sans KR', sans-serif;
+      background: var(--gray-bg);
+      color: var(--dark);
+      min-height: 100vh;
+    }
+
+    /* ───── HERO HEADER ───── */
+    .hero-header {
+      background: var(--green);
+      text-align: center;
+      padding: 32px 24px;
+    }
+    .hero-logo {
+      width: 445px;
+      height: auto;
+      margin-bottom: 14px;
+    }
+    .hero-title {
+      font-size: 22px;
+      font-weight: 700;
+      color: #ffffff;
+      line-height: 1.6;
+      letter-spacing: 0.02em;
+    }
+    .hero-body {
+      font-size: 14px;
+      font-weight: 400;
+      color: #ffffff;
+      line-height: 1.9;
+      margin-top: 14px;
+    }
+    .hero-highlight {
+      font-weight: 700;
+      color: #ffe066;
+    }
+
+    /* ───── SEARCH SECTION ───── */
+    .search-section {
+      max-width: 960px;
+      margin: 24px auto 0;
+      padding: 0 16px;
+    }
+    .search-card {
+      background: var(--white);
+      border-radius: 14px;
+      padding: 28px 28px 24px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.07);
+    }
+    .search-card h2 {
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 16px;
+      color: var(--dark);
+    }
+    .search-bar {
+      display: flex;
+      gap: 8px;
+    }
+    .search-input {
+      flex: 1;
+      border: 1.5px solid var(--gray-border);
+      border-radius: 8px;
+      padding: 12px 16px;
+      font-family: 'Noto Sans KR', sans-serif;
+      font-size: 14px;
+      color: var(--dark);
+      transition: border-color .2s, box-shadow .2s;
+    }
+    .search-input:focus {
+      outline: none;
+      border-color: var(--green);
+      box-shadow: 0 0 0 3px rgba(0,155,72,0.15);
+    }
+    .search-input::placeholder { color: #adb5bd; }
+    .btn-search {
+      background: var(--green);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 0 26px;
+      font-family: 'Noto Sans KR', sans-serif;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .btn-search:active { transform: scale(.97); }
+    .btn-reset {
+      background: var(--gray-bg);
+      color: var(--gray-text);
+      border: 1.5px solid var(--gray-border);
+      border-radius: 8px;
+      padding: 0 16px;
+      font-family: 'Noto Sans KR', sans-serif;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    /* ───── RESULTS SECTION ───── */
+    .results-section {
+      max-width: 960px;
+      margin: 20px auto 40px;
+      padding: 0 16px;
+    }
+    .results-header {
+      display: flex;
+      align-items: center;
+      margin-bottom: 12px;
+      padding: 0 2px;
+    }
+    .results-count {
+      font-size: 13px;
+      color: var(--gray-text);
+    }
+    .results-count strong {
+      color: var(--green);
+      font-weight: 700;
+    }
+
+    /* ───── TABLE ───── */
+    .results-table-wrap {
+      background: var(--white);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.07);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    thead tr {
+      background: var(--green);
+      color: #fff;
+    }
+    thead th {
+      padding: 13px 16px;
+      text-align: left;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+    }
+    tbody tr {
+      border-bottom: 1px solid var(--gray-border);
+    }
+    tbody tr:last-child { border-bottom: none; }
+    tbody td {
+      padding: 14px 16px;
+      font-size: 13px;
+      color: var(--dark);
+    }
+    .merchant-name {
+      font-weight: 600;
+      font-size: 14px;
+    }
+
+    /* ───── EMPTY STATE ───── */
+    .empty-state {
+      text-align: center;
+      padding: 60px 20px;
+      color: var(--gray-text);
+    }
+    .empty-state p { font-size: 14px; line-height: 1.7; }
+
+    /* ───── FOOTER ───── */
+    footer {
+      text-align: center;
+      padding: 24px;
+      font-size: 24px;
+      color: var(--gray-text);
+      border-top: 1px solid var(--gray-border);
+      background: var(--white);
+      margin-top: 20px;
+    }
+    footer strong { color: var(--dark); }
+
+    /* ───── RESPONSIVE ───── */
+    @media (max-width: 640px) {
+      .hero-title { font-size: 17px; }
+      .hero-body { font-size: 13px; }
+      thead th:nth-child(2), tbody td:nth-child(2) { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- HERO HEADER -->
+<div class="hero-header">
+<img src="logo.png" alt="logo">
+<p class="hero-title">대전사랑카드 영중소 가맹점 등급 재산정 안내</p>
+  <p class="hero-body">
+    4월 1일 00시 부로 대전사랑카드의 가맹점 매출 등급이 재산정 됩니다.<br/>
+    이에따라 캐시백 혜택 제공 가능 가맹점의 변동되어 대전사랑카드 이용 전<br/>
+    이용 가맹점의 캐시백 혜택 제공 가능 여부 확인 후 이용 바랍니다.<br/>
+    <span class="hero-highlight">(연매출 30억 초과 가맹점은 대전사랑카드 캐시백 제공 불가)</span>
+  </p>
+</div>
+
+<!-- SEARCH -->
+<div class="search-section">
+  <div class="search-card">
+    <h2>가맹점 검색</h2>
+    <div class="search-bar">
+      <input type="text" class="search-input" id="searchInput" pl

@@ -1,0 +1,196 @@
+��산동)",
+    "category": "입시학원,보습학원"
+  },
+  {
+    "name": "더브코풀스토리학원",
+    "bizno": "02359",
+    "address": "대전 서구  둔산남로108, 5층 (탄방동)",
+    "category": "입시학원,보습학원"
+  },
+  {
+    "name": "(주)태평양수산",
+    "bizno": "02756",
+    "address": "대전 대덕구  한밭대로972번길11, 1층 (오정동)",
+    "category": "수산물,건어물"
+  },
+  {
+    "name": "35수산",
+    "bizno": "02064",
+    "address": "대전 동구  대전로791번길19, 지하와1층전부 (중동)",
+    "category": "수산물,건어물"
+  },
+  {
+    "name": "(주)비에디션매니지먼트 호텔디에디션",
+    "bizno": "02279",
+    "address": "대전 서구  둔산남로91번길13, 호텔디에디션 (둔산동)",
+    "category": "호텔 (특급외)"
+  },
+  {
+    "name": "꿈심당호두",
+    "bizno": "87003",
+    "address": "대전 서구  둔산로241, 상가 1층 101호 (둔산동,보라아파트)",
+    "category": "일반음식점"
+  },
+  {
+    "name": "(주)에이포유메디칼",
+    "bizno": "03034",
+    "address": "대전 유성구  온천동로65번길39, 114호 (봉명동,노블레스투)",
+    "category": "의약품판매"
+  },
+  {
+    "name": "더큰식탁카이스트점",
+    "bizno": "50741",
+    "address": "대전 유성구  대학로291, N-11동 지상1층C호 (구성동,C-5학생회관)",
+    "category": "일반음식점"
+  },
+  {
+    "name": "일품대패",
+    "bizno": "02632",
+    "address": "대전 서구  도안남로128, 1층 (관저동)",
+    "category": "일반음식점"
+  },
+  {
+    "name": "동일석유 (주) 대전주유소",
+    "bizno": "03125",
+    "address": "대전 동구  계족로436 (용전동)",
+    "category": "주유소"
+  },
+  {
+    "name": "지에스칼텍스(주)현암주유소",
+    "bizno": "02222",
+    "address": "대전 동구  동서대로1494 (삼성동)",
+    "category": "주유소"
+  },
+  {
+    "name": "우리셋셀프주유소",
+    "bizno": "03928",
+    "address": "대전 중구  대둔산로150 (안영동)",
+    "category": "주유소"
+  },
+  {
+    "name": "선인에너지(주) 강변주유소",
+    "bizno": "02249",
+    "address": "대전 유성구  엑스포로293 (원촌동)",
+    "category": "주유소"
+  },
+  {
+    "name": "남선석유(주)계백셀프주유소",
+    "bizno": "60015",
+    "address": "대전 서구  계백로1327 (정림동)",
+    "category": "주유소"
+  },
+  {
+    "name": "지에스칼텍스(주)구봉산셀프주유소",
+    "bizno": "02342",
+    "address": "대전 서구  구봉로208 (관저동,오일앤워시)",
+    "category": "주유소"
+  },
+  {
+    "name": "세븐일레븐대전리빙포레점",
+    "bizno": "02691",
+    "address": "대전 유성구  학하중앙로99, 제315동 (상가동)106,107호 (계산동)",
+    "category": "편의점"
+  },
+  {
+    "name": "서구커피계룡사옥점",
+    "bizno": "02383",
+    "address": "대전 서구  문정로48번길48, 1층 101호 (탄방동)",
+    "category": "커피전문점"
+  },
+  {
+    "name": "에이치디현대오일뱅크 (주)직영대동현대셀프주유소",
+    "bizno": "02195",
+    "address": "대전 동구  계족로126 (대동)",
+    "category": "주유소"
+  },
+  {
+    "name": "세븐일레븐 대전갈마타운점",
+    "bizno": "02933",
+    "address": "대전 서구  대덕대로168번길58, 1층 일부 (갈마동)",
+    "category": "편의점"
+  },
+  {
+    "name": "더벤티 대전은행점",
+    "bizno": "00122",
+    "address": "대전 중구  중앙로164번길35, 1층 (은행동)",
+    "category": "커피전문점"
+  },
+  {
+    "name": "대양석유(주)엑스포주유소",
+    "bizno": "18078",
+    "address": "대전 유성구  대덕대로542 (도룡동)",
+    "category": "주유소"
+  },
+  {
+    "name": "세븐일레븐 유성장대인산점",
+    "bizno": "27959",
+    "address": "대전 유성구  문화원로47, 1층 (궁동)",
+    "category": "편의점"
+  },
+  {
+    "name": "명륜진사갈비 대전중촌점",
+    "bizno": "02591",
+    "address": "대전 중구  동서대로1463, 1, 2층 (중촌동)",
+    "category": "일반음식점"
+  },
+  {
+    "name": "(주)코리아세븐 대전송촌행복점",
+    "bizno": "05342",
+    "address": "대전 대덕구  동춘당로15번길68 (송촌동)",
+    "category": "편의점"
+  },
+  {
+    "name": "(주)코리아세븐 뉴유성선병원점",
+    "bizno": "03023",
+    "address": "대전 유성구  북유성대로93, H동 지하1층 (지족동,유성선병원)",
+    "category": "편의점"
+  },
+  {
+    "name": "(주)코리아세븐 New Wave 대전둔산점",
+    "bizno": "03008",
+    "address": "대전 서구  둔지로17, 1층 (둔산동)",
+    "category": "편의점"
+  }
+];
+
+  // 엔터키 검색
+  document.getElementById('searchInput').addEventListener('keydown', e => {
+    if (e.key === 'Enter') doSearch();
+  });
+
+  function doSearch() {
+    const keyword = document.getElementById('searchInput').value.trim().toLowerCase();
+    const filtered = MERCHANT_DATA.filter(m =>
+      !keyword ||
+      m.name.toLowerCase().includes(keyword)
+    );
+    renderResults(filtered);
+  }
+
+  function resetSearch() {
+    document.getElementById('searchInput').value = '';
+    renderResults([]);
+    document.getElementById('countText').textContent = '0';
+  }
+
+  function renderResults(data) {
+    const tbody = document.getElementById('resultBody');
+    document.getElementById('countText').textContent = data.length.toLocaleString();
+
+    if (data.length === 0) {
+      tbody.innerHTML = '<tr><td colspan="3"><div class="empty-state"><p>검색 결과가 없습니다.<br/>다른 검색어를 입력해보세요.</p></div></td></tr>';
+      return;
+    }
+
+    tbody.innerHTML = data.map(m =>
+      '<tr>' +
+        '<td><span class="merchant-name">' + m.name + '</span></td>' +
+        '<td>' + m.bizno + '</td>' +
+        '<td>' + m.address + '</td>' +
+        '<td>' + m.category + '</td>' +
+      '</tr>'
+    ).join('');
+  }
+</script>
+</body>
+</html>
