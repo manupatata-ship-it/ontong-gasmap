@@ -15,7 +15,7 @@ jobs:
           head -c 6000 probe/page.html > probe/head.txt || true
           grep -oE '(src|href)="[^"]+"|https?://[^"'"'"' )]+|[A-Za-z0-9_./-]+\.(json|js|csv|xlsx)' probe/page.html | sort -u > probe/urls.txt || true
           tail -c 6000 probe/page.html > probe/tail.txt || true
-          rm probe/page.html
+          true
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add probe && git commit -m probe && git push
