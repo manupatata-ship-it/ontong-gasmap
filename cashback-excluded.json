@@ -1,9 +1,9 @@
 {
- "updatedAt": "2026-12-14 19:16",
+ "updatedAt": "2026-12-15 19:23",
  "source": "https://cdn.nmcs.co.kr/zdata/merchant/20260331/daejeon_market_list.html",
  "listFolder": "20260331",
  "officialStations": 148,
- "count": 130,
+ "count": 131,
  "ids": [
   "s101i1qd",
   "s110hnor",
@@ -99,6 +99,7 @@
   "sdaua9o",
   "sgjgwgg",
   "siux34c",
+  "sjma0ha",
   "sjoqa7h",
   "sk0ui59",
   "sk3276y",
@@ -137,6 +138,12 @@
   "szvrjw6"
  ],
  "detail": {
+  "sjma0ha": {
+   "name": "신성주유소",
+   "official": [
+    "앱 확인: 캐시백 미제공"
+   ]
+  },
   "s58xxcq": {
    "name": "재하주유소",
    "official": [

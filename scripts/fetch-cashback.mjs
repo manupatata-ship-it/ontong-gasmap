@@ -77,7 +77,13 @@ const OPERATOR_CHANGED = [
   '대전중구문화로97',       // 목록 '동건셀프주유소' / 지금 동성셀프주유소
   '대전서구동서대로1081'    // 목록 '황금주유소' / 지금 대양석유㈜ 내동주유소
 ];
+// 공개 목록(3월 31일 기준)에는 없지만 대전사랑카드 앱에서 '캐시백 미제공'으로 확인된 주소(도로명, 띄어쓰기 없이).
+// 앱이 공개 목록보다 새 정보를 보여 줄 수 있어서, 앱으로 확인한 곳은 여기에 주소로 넣어 매일 갱신에도 숨긴다.
+const APP_CONFIRMED_NO_CASHBACK = [
+  '대전유성구가정북로163' // 신성주유소: 2026-12-15 사용자가 앱에서 '캐시백 미제공' 확인
+];
 const hidden = {}, check = [];
+for (const s of ours) if (APP_CONFIRMED_NO_CASHBACK.includes(s.road)) hidden[s.id] = { name: s.names[0], official: ['앱 확인: 캐시백 미제공'] };
 for (const o of official) {
   const on = raw(o.name), at = ours.filter(s => s.road === road(o.address));
   const hit = at.filter(s => s.raws.includes(on) && !OPERATOR_CHANGED.includes(s.road));
